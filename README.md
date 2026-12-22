@@ -36,3 +36,21 @@ Spuštění e2e testů lze provést pomocí `yarn test:e2e`. Při použití vlas
 Před spuštěním projektu lokálně je třeba spustit v aplikaci Mockoon mock backendového API. Mock je uložen v souboru `mock/netlify/functions/datafile.json`.
 
 Projekt lze následně spustit lokálně pomocí `yarn dev`. Vývojový server Vite běží ve výchozím nastavení na portu 3000. Proměnné prostředí pro klienta používají předponu `VITE_`. Při migraci lokálního souboru `.env` změňte předponu `NEXT_PUBLIC_` na `VITE_`.
+
+## Nasazení
+
+Lokálně používejte [Task](https://taskfile.dev/):
+
+- `task install`, `task run`, `task build ENV=stage`, `task test`, `task lint`
+- `task deploy` spustí nasazení aktuální větve `main` do stage.
+- `task release VERSION=v2.1.0` zveřejní GitHub release po úspěšném nasazení stejného commitu do stage.
+- `task rollback VERSION=v2.1.0` znovu nasadí předchozí stabilní release.
+- `task status` zobrazí aktuálně nasazené verze.
+- `task api:generate` aktualizuje klienta podle stage API.
+
+| Prostředí | Frontend | API |
+| --- | --- | --- |
+| Stage | https://app.stage.eduriam.com | https://api-stage.eduriam.com |
+| Production | https://app.eduriam.com | https://api.eduriam.com |
+
+GitHub Actions používá prostředí `stage` a `production`. V každém nastavte veřejné proměnné `VITE_FIREBASE_*`, volitelné analytické a reklamní ID, `VITE_STRIPE_PUBLISHABLE_KEY` a `CLOUDFLARE_ACCOUNT_ID`. Token Cloudflare (`CLOUDFLARE_API_TOKEN`) je GitHub environment secret. Token Sentry (`SENTRY_AUTH_TOKEN`) je volitelný secret. Přístup ke GitHub Packages je zajištěn pomocí automatického GitHub tokenu s oprávněním packages: read; repozitář musí mít povolené čtení obou UI balíčků. Pro lokální instalaci nastavte vlastní token s oprávněním read:packages v ignorovaném souboru `.env`.

@@ -1,5 +1,8 @@
 export const STRIPE_PUBLIC_KEY =
-  "pk_test_51Nc3x5C4N1Cw0gvFtJbbekf056EZX4wMyIAeDNtg0oMasdcENWxcPMXMmNf8UTJXiftMFHgClWqvfJB9bUyo0awh00mbvyDkss";
+  import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY ||
+  (import.meta.env.DEV
+    ? "pk_test_51Nc3x5C4N1Cw0gvFtJbbekf056EZX4wMyIAeDNtg0oMasdcENWxcPMXMmNf8UTJXiftMFHgClWqvfJB9bUyo0awh00mbvyDkss"
+    : undefined);
 
 export const PLAN_PRICING_OPTIONS: {
   mode: "subscription" | "payment" | "setup";
@@ -11,4 +14,7 @@ export const PLAN_PRICING_OPTIONS: {
   currency: "usd",
 };
 
-export const PAYMENT_SUCCESS_URL = "http://localhost:3000/subscribed";
+export const PAYMENT_SUCCESS_URL = new URL(
+  "/subscribed",
+  window.location.origin,
+).href;

@@ -3,7 +3,9 @@ import { defineConfig } from "orval";
 export default defineConfig({
   eduriamBackend: {
     input: {
-      target: "https://api.stage.eduriam.com/swagger/v1/swagger.json",
+      target:
+        process.env.EDURIAM_SWAGGER_URL ??
+        "https://api-stage.eduriam.com/swagger/v1/swagger.json",
     },
     output: {
       target: "./src/infrastructure/api/generated/endpoints.ts",

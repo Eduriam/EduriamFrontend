@@ -1,0 +1,59 @@
+version: '3'
+
+vars:
+  ENV: stage
+
+dotenv: ['.env.local', '.env']
+
+tasks:
+  install:
+    desc: Install locked dependencies
+    cmds:
+      - corepack yarn install --immutable
+  run:
+    desc: Start Vite and the local Mockoon API
+    cmds:
+      - docker compose up -d mockoon-api
+      - corepack yarn dev
+  build:
+    desc: Build the selected environment (ENV=stage or production)
+    env:
+      DEPLOY_ENV: '{{.ENV}}'
+    cmds:
+      - node scripts/build.mjs
+  test:
+    desc: Run end-to-end browser tests against the local mock API
+    cmds:
+      - corepack yarn test:e2e
+  lint:
+    desc: Run ESLint
+    cmds:
+      - corepack yarn lint
+  deploy:
+    desc: Request a stage deployment from main
+    cmds:
+      - node scripts/deploy.mjs stage
+  release:
+    desc: Publish a production release (VERSION=v2.1.0)
+    requires:
+      vars: [VERSION]
+    env:
+      RELEASE_VERSION: '{{.VERSION}}'
+    cmds:
+      - node scripts/deploy.mjs release
+  rollback:
+    desc: Redeploy a previously published production release
+    requires:
+      vars: [VERSION]
+    env:
+      RELEASE_VERSION: '{{.VERSION}}'
+    cmds:
+      - node scripts/deploy.mjs rollback
+  status:
+    desc: Display live stage and production versions
+    cmds:
+      - node scripts/deploy.mjs status
+  api:generate:
+    desc: Generate API client types from the stage backend
+    cmds:
+      - corepack yarn api:generate

@@ -171,8 +171,8 @@ async function startMockoon(): Promise<ServerProcess | null> {
   // Start Mockoon via docker-compose
   // On Windows, we need shell to find docker-compose in PATH
   const dockerComposeProcess = spawn(
-    "docker-compose",
-    ["up", "-d", "mockoon-api"],
+    "docker",
+    ["compose", "up", "-d", "mockoon-api"],
     {
       cwd: rootDir,
       stdio: ["ignore", "pipe", "pipe"],
@@ -269,6 +269,7 @@ async function startFrontend(): Promise<ServerProcess | null> {
     env: {
       ...process.env,
       PORT: port.toString(),
+      VITE_API_URL: "http://localhost:3001",
     },
   });
 
@@ -566,7 +567,7 @@ export async function stopServers(): Promise<void> {
 
     try {
       console.log("Stopping Mockoon API...");
-      await execAsync("docker-compose stop mockoon-api", {
+      await execAsync("docker compose stop mockoon-api", {
         cwd: rootDir,
       });
     } catch {

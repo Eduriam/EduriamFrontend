@@ -1,0 +1,33 @@
+name: Validate Frontend
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      NPM_AUTH_TOKEN: ${{ github.token }}
+      VITE_API_URL: http://localhost:3001
+      MOCKOON_ADMIN_API_TOKEN: eduriam-local-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: yarn lint
+      - run: yarn build
+      - run: yarn playwright install --with-deps chromium
+      - run: yarn test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-reports
+          path: tests/reports/
+          if-no-files-found: ignore

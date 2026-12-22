@@ -1,0 +1,39 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "eduriam-frontend",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "env": {
+    "stage": {
+      "name": "eduriam-frontend-stage",
+      "workers_dev": false,
+      "preview_urls": false,
+      "assets": {
+        "directory": "./dist",
+        "not_found_handling": "single-page-application"
+      },
+      "routes": [
+        {
+          "pattern": "app.stage.eduriam.com",
+          "custom_domain": true
+        }
+      ]
+    },
+    "production": {
+      "name": "eduriam-frontend-production",
+      "workers_dev": false,
+      "preview_urls": false,
+      "assets": {
+        "directory": "./dist",
+        "not_found_handling": "single-page-application"
+      },
+      "routes": [
+        {
+          "pattern": "app.eduriam.com",
+          "custom_domain": true
+        }
+      ]
+    }
+  }
+}
