@@ -1,8 +1,6 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
-import EnergyDrawer, {
-  type IEnergyDrawerProps,
-} from "./EnergyDrawer";
+import EnergyDrawer, { type IEnergyDrawerProps } from "./EnergyDrawer";
 
 export default {
   title: "pages/(home)/EnergyDrawer",
@@ -22,17 +20,16 @@ export default {
         'Called when the "Unlock unlimited energy" button is clicked',
     },
   },
-} as ComponentMeta<typeof EnergyDrawer>;
+} as Meta<typeof EnergyDrawer>;
 
-const Template: ComponentStory<typeof EnergyDrawer> = (args) => (
+const Template: StoryFn<typeof EnergyDrawer> = (args) => (
   <EnergyDrawer {...args} />
 );
 
-export const Open: ComponentStory<typeof EnergyDrawer> = Template.bind({});
+export const Open: StoryFn<typeof EnergyDrawer> = Template.bind({});
 
 Open.args = {
   open: true,
   pointsLeft: 12,
   progressValue: 40,
 } as IEnergyDrawerProps;
-

@@ -1,10 +1,4 @@
-"use client";
-
-import {
-  ContentContainer,
-  Icon,
-  PageRoot,
-} from "@eduriam/ui-core";
+import { ContentContainer, Icon, PageRoot } from "@eduriam/ui-core";
 import { ReportDialog } from "@eduriam/ui-x";
 import {
   SETTINGS_REPORT_DATA_TEST,
@@ -28,8 +22,8 @@ import PageNavigation from "components/navigation/PageNavigation/PageNavigation"
 import { ReportType } from "infrastructure/api/generated/models";
 import useAuth from "infrastructure/services/AuthProvider";
 import {
-  parseReportProblemType,
   ReportsService,
+  parseReportProblemType,
 } from "infrastructure/services/reports/ReportsService";
 
 type SettingsMenuItem = {

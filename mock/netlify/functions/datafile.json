@@ -1665,7 +1665,7 @@
       "type": "http",
       "documentation": "",
       "method": "get",
-      "endpoint": "users/:userId([0-9]+)",
+      "endpoint": "users/:userId",
       "responses": [
         {
           "uuid": "4c1c7ff7-d160-441a-b9de-23aa7a99d73f",
@@ -1673,6 +1673,33 @@
           "latency": 0,
           "statusCode": 200,
           "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "userId",
+              "value": "^[0-9]+$",
+              "invert": false,
+              "operator": "regex"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "c70a8961-e956-4d06-be51-5d23d0c1265d",
+          "body": "",
+          "latency": 0,
+          "statusCode": 404,
+          "label": "Invalid user ID",
           "headers": [],
           "bodyType": "INLINE",
           "filePath": "",
@@ -3081,10 +3108,6 @@
           "uuid": "2885308c-493e-42c4-a61d-8d2eb0cd55bd"
         },
         {
-          "type": "route",
-          "uuid": "45af24d1-9f4f-4454-bb1f-070b31b62d05"
-        },
-        {
           "type": "folder",
           "uuid": "6fa85af4-cbcf-4f00-9aed-ef0bf463d1a3"
         },
@@ -3095,6 +3118,10 @@
         {
           "type": "folder",
           "uuid": "18c944e6-aa03-4684-9ffa-ceeae99cbe37"
+        },
+        {
+          "type": "route",
+          "uuid": "45af24d1-9f4f-4454-bb1f-070b31b62d05"
         }
       ]
     },

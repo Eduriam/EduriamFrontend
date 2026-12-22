@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import ChapterCard, { type IChapterCard } from "./ChapterCard";
 import { mockChapterCardProps } from "./ChapterCard.mocks";
@@ -11,9 +11,9 @@ export default {
       control: { type: "range", min: 0, max: 100, step: 1 },
     },
   },
-} as ComponentMeta<typeof ChapterCard>;
+} as Meta<typeof ChapterCard>;
 
-const Template: ComponentStory<typeof ChapterCard> = (args) => (
+const Template: StoryFn<typeof ChapterCard> = (args) => (
   <ChapterCard {...args} />
 );
 

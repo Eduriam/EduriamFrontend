@@ -1,18 +1,12 @@
-"use client";
-
+import { ContentContainer, PageRoot, Tabs } from "@eduriam/ui-core";
 import type { Id } from "domain/models/types/core";
-import {
-  ContentContainer,
-  PageRoot,
-  Tabs,
-} from "@eduriam/ui-core";
 import { useTranslation } from "i18n/client";
 import { parseRequiredId } from "util/functions/api";
 import useTransitionNavigationHandler from "util/hooks/useTransitionNavigationHandler";
 
 import { useEffect, useMemo, useState } from "react";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 
-import { useRouter, useSearchParams } from "next/navigation";
 import Typography from "@mui/material/Typography";
 
 import UserList from "components/atoms/UserList/UserList";
@@ -24,12 +18,6 @@ import type { GetFollowerModel } from "infrastructure/api/generated/models";
 import useAuth from "infrastructure/services/AuthProvider";
 import { UserService } from "infrastructure/services/users/UserService";
 import { UsersService } from "infrastructure/services/users/UsersService";
-
-export interface IFollowersPage {
-  params: {
-    userId: string;
-  };
-}
 
 function normalizeUserList<T>(data: unknown): Array<T> {
   if (Array.isArray(data)) {
@@ -58,9 +46,10 @@ function normalizeUserList<T>(data: unknown): Array<T> {
   return [];
 }
 
-const FollowersPage: React.FC<IFollowersPage> = ({ params }) => {
-  const router = useRouter();
-  const searchParams = useSearchParams();
+const FollowersPage: React.FC = () => {
+  const params = useParams();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const navigateWithTransition = useTransitionNavigationHandler();
   const { t } = useTranslation("common");
   const { user } = useAuth();
@@ -81,18 +70,16 @@ const FollowersPage: React.FC<IFollowersPage> = ({ params }) => {
   const [value, setValue] = useState<"followers" | "following">(
     getInitialState,
   );
-  const { followers, mutate: mutateFollowers } = UsersService.useFollowers(
-    safeUserId,
-  );
-  const { following, mutate: mutateFollowing } = UsersService.useFollowing(
-    safeUserId,
-  );
+  const { followers, mutate: mutateFollowers } =
+    UsersService.useFollowers(safeUserId);
+  const { following, mutate: mutateFollowing } =
+    UsersService.useFollowing(safeUserId);
 
   useEffect(() => {
     if (userId === null) {
-      router.replace("/");
+      navigate("/", { replace: true });
     }
-  }, [router, userId]);
+  }, [navigate, userId]);
 
   const tabs = useMemo(
     () => [
@@ -180,7 +167,9 @@ const FollowersPage: React.FC<IFollowersPage> = ({ params }) => {
           <UserList
             items={items}
             currentUserId={user?.id}
-            onUserClick={(userId) => navigateWithTransition(`/users/${userId}`)()}
+            onUserClick={(userId) =>
+              navigateWithTransition(`/users/${userId}`)()
+            }
             onFollowToggle={(itemId, isFollowed) => {
               if (value === "followers") {
                 updateFollower(itemId, isFollowed);

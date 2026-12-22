@@ -1,14 +1,12 @@
-"use client";
-
 import {
   AtomProgressRating,
   type ExerciseStudyBlockDTO,
   type ExplanationStudyBlockDTO,
   ReportDialog,
   SelectedStudyBlockData,
+  type StudyBlockDTO,
   StudyBlockMode,
   StudyBlockType,
-  type StudyBlockDTO,
   StudySession,
   type StudySessionDTO,
 } from "@eduriam/ui-x";
@@ -34,8 +32,8 @@ import {
 import { LocalStorageManager } from "infrastructure/repositories/LocalStorageManager";
 import useAuth from "infrastructure/services/AuthProvider";
 import {
-  parseReportProblemType,
   ReportsService,
+  parseReportProblemType,
 } from "infrastructure/services/reports/ReportsService";
 import { StudySessionService } from "infrastructure/services/users/StudySessionService";
 
@@ -83,16 +81,15 @@ const toExplanationContent = (
   return { scenes: [] };
 };
 
-const toUiStudyBlock = (
-  studyBlock: StudySessionBlockModel,
-): StudyBlockDTO => {
+const toUiStudyBlock = (studyBlock: StudySessionBlockModel): StudyBlockDTO => {
   if (studyBlock.type === StudyBlockType.Explanation) {
     return {
       ...studyBlock,
       type: StudyBlockType.Explanation,
-      mode: studyBlock.mode === StudyBlockMode.Review
-        ? StudyBlockMode.Review
-        : StudyBlockMode.Learn,
+      mode:
+        studyBlock.mode === StudyBlockMode.Review
+          ? StudyBlockMode.Review
+          : StudyBlockMode.Learn,
       content: toExplanationContent(studyBlock.content),
     };
   }
@@ -100,14 +97,17 @@ const toUiStudyBlock = (
   return {
     ...studyBlock,
     type: StudyBlockType.Exercise,
-    mode: studyBlock.mode === StudyBlockMode.Review
-      ? StudyBlockMode.Review
-      : StudyBlockMode.Learn,
+    mode:
+      studyBlock.mode === StudyBlockMode.Review
+        ? StudyBlockMode.Review
+        : StudyBlockMode.Learn,
     content: toExerciseContent(studyBlock.content),
   };
 };
 
-const toUiStudySession = (studySession: StudySessionModel): StudySessionDTO => ({
+const toUiStudySession = (
+  studySession: StudySessionModel,
+): StudySessionDTO => ({
   id: studySession.id,
   studyBlocks: studySession.studyBlocks.map(toUiStudyBlock),
 });
@@ -139,7 +139,8 @@ const StudySessionContainer: React.FC<IStudySessionContainer> = ({
     const isCorrector = user?.role === UserRole.Admin;
 
     return createStudyBlockReportProblemTypeSections(t, {
-      studyBlockType: selectedStudyBlockData?.type ?? StudyBlockType.Explanation,
+      studyBlockType:
+        selectedStudyBlockData?.type ?? StudyBlockType.Explanation,
       answerState: selectedStudyBlockData?.answerState ?? null,
       isCorrector,
     });

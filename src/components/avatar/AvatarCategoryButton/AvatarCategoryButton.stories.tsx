@@ -1,7 +1,10 @@
-import type { ComponentMeta, ComponentStory } from "@storybook/react";
-
+import type { Meta, StoryFn } from "@storybook/react";
 import { buildShopAvatar } from "app/shop/utils/avatar";
-import { AvatarHair, AvatarHairColor } from "infrastructure/api/generated/models";
+
+import {
+  AvatarHair,
+  AvatarHairColor,
+} from "infrastructure/api/generated/models";
 
 import AvatarCategoryButton, {
   type IAvatarCategoryButton,
@@ -10,9 +13,9 @@ import AvatarCategoryButton, {
 export default {
   title: "avatar/AvatarCategoryButton",
   component: AvatarCategoryButton,
-} as ComponentMeta<typeof AvatarCategoryButton>;
+} as Meta<typeof AvatarCategoryButton>;
 
-const Template: ComponentStory<typeof AvatarCategoryButton> = (args) => (
+const Template: StoryFn<typeof AvatarCategoryButton> = (args) => (
   <AvatarCategoryButton {...args} />
 );
 

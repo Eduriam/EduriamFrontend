@@ -1,5 +1,3 @@
-"use client";
-
 import { Drawer, Illustration, LargeButton, Paragraph } from "@eduriam/ui-core";
 import { useTranslation } from "i18n/client";
 

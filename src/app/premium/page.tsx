@@ -1,11 +1,8 @@
-"use client";
-
 import { ContentContainer, LargeButton, PageRoot } from "@eduriam/ui-core";
 import { useTranslation } from "i18n/client";
 
 import { useEffect, useMemo, useState } from "react";
-
-import { useRouter, useSearchParams } from "next/navigation";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
@@ -21,8 +18,8 @@ import useAuth from "infrastructure/services/AuthProvider";
 
 import {
   PREMIUM_MESSAGES,
-  getPremiumMessageFromQuery,
   type PremiumMessageValue,
+  getPremiumMessageFromQuery,
 } from "./premiumMessages";
 
 export interface IPremiumPage {}
@@ -30,8 +27,8 @@ export interface IPremiumPage {}
 const PremiumPage: React.FC<IPremiumPage> = () => {
   const { t } = useTranslation("common");
   const theme = useTheme();
-  const router = useRouter();
-  const searchParams = useSearchParams();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { user } = useAuth();
   const isPremiumUser = user?.role === UserRole.PremiumUser;
 
@@ -136,9 +133,7 @@ const PremiumPage: React.FC<IPremiumPage> = () => {
             fullWidth
             variant={isPremiumUser ? "text" : "contained"}
             onClick={() =>
-              router.push(
-                isPremiumUser ? "/manage-subscription" : "/free-trial",
-              )
+              navigate(isPremiumUser ? "/manage-subscription" : "/free-trial")
             }
             data-test={
               isPremiumUser

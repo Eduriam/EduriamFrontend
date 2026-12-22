@@ -1,15 +1,10 @@
-"use client";
-
 import type { Id } from "domain/models/types/core";
 import { useTranslation } from "i18n/client";
 
-import { useCallback, useEffect, useState } from "react";
-
-import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
+import { lazy, useCallback, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import AdvertisementDialog from "components/advertisement/AdvertisementDialog/AdvertisementDialog";
-import type { IStudySessionContainer } from "components/organisms/StudySessionContainer/StudySessionContainer";
 
 import {
   ApplicationProblemDetailsCode,
@@ -25,18 +20,15 @@ export interface ILearnLessonStudySession {
   lessonId: Id;
 }
 
-const StudySessionContainer = dynamic<IStudySessionContainer>(
+const StudySessionContainer = lazy(
   () =>
     import("components/organisms/StudySessionContainer/StudySessionContainer"),
-  {
-    ssr: false,
-  },
 );
 
 const LearnLessonStudySession: React.FC<ILearnLessonStudySession> = ({
   lessonId,
 }) => {
-  const router = useRouter();
+  const navigate = useNavigate();
   const { t: tError } = useTranslation("error-codes");
   const { user } = useAuth();
   const { setError } = useErrorHandler();
@@ -77,7 +69,7 @@ const LearnLessonStudySession: React.FC<ILearnLessonStudySession> = ({
         } else {
           setError();
         }
-        router.replace("/", { scroll: false });
+        navigate("/", { replace: true, preventScrollReset: true });
       } finally {
         if (!isCancelled) {
           setIsLoading(false);
@@ -90,31 +82,31 @@ const LearnLessonStudySession: React.FC<ILearnLessonStudySession> = ({
     return () => {
       isCancelled = true;
     };
-  }, [lessonId, router, setError, tError]);
+  }, [lessonId, navigate, setError, tError]);
 
-  const navigate = useCallback(
+  const exitSession = useCallback(
     (target: "back" | "review") => {
       if (target === "review") {
-        router.replace("/review");
+        navigate("/review", { replace: true });
         return;
       }
 
-      router.back();
+      navigate(-1);
     },
-    [router],
+    [navigate],
   );
 
   const runWithAdvertisement = useCallback(
     (target: "back" | "review") => {
       if (user?.role === UserRole.PremiumUser) {
-        navigate(target);
+        exitSession(target);
         return;
       }
 
       setPendingNavigationTarget(target);
       setIsAdvertisementOpen(true);
     },
-    [navigate, user?.role],
+    [exitSession, user?.role],
   );
 
   const handleAdvertisementContinue = useCallback(() => {
@@ -125,8 +117,8 @@ const LearnLessonStudySession: React.FC<ILearnLessonStudySession> = ({
     const target = pendingNavigationTarget;
     setIsAdvertisementOpen(false);
     setPendingNavigationTarget(null);
-    navigate(target);
-  }, [navigate, pendingNavigationTarget]);
+    exitSession(target);
+  }, [exitSession, pendingNavigationTarget]);
 
   if (isLoading || !studySession) {
     return null;

@@ -1,29 +1,19 @@
-"use client";
-
-import {
-  ContentContainer,
-  Header,
-  PageRoot,
-} from "@eduriam/ui-core";
+import { ContentContainer, Header, PageRoot } from "@eduriam/ui-core";
 import { useTranslation } from "i18n/client";
 
+import { useParams } from "react-router-dom";
+
 import Typography from "@mui/material/Typography";
+
 import BackNavbar from "components/navigation/BackNavbar/BackNavbar";
 import PageNavigation from "components/navigation/PageNavigation/PageNavigation";
 
 import { getSettingsLegalArticle } from "../content";
 
-export interface ISettingsLegalArticlePage {
-  params: {
-    articleId: string;
-  };
-}
-
-const SettingsLegalArticlePage: React.FC<ISettingsLegalArticlePage> = ({
-  params,
-}) => {
+const SettingsLegalArticlePage: React.FC = () => {
+  const params = useParams();
   const { t } = useTranslation("legal");
-  const article = getSettingsLegalArticle(params.articleId);
+  const article = getSettingsLegalArticle(params.articleId ?? "");
 
   return (
     <PageRoot data-test="settings-legal-article-page">

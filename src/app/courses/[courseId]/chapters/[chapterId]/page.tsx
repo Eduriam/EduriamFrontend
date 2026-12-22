@@ -1,17 +1,10 @@
-"use client";
-
-import {
-  ContentContainer,
-  Header,
-  PageRoot,
-} from "@eduriam/ui-core";
+import { ContentContainer, Header, PageRoot } from "@eduriam/ui-core";
 import { Id } from "domain/models/types/core";
 import { parseId } from "util/functions/api";
 import useTransitionNavigationHandler from "util/hooks/useTransitionNavigationHandler";
 
 import { useEffect, useMemo, useState } from "react";
-
-import { useParams, useRouter } from "next/navigation";
+import { useNavigate, useParams } from "react-router-dom";
 
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
@@ -27,7 +20,7 @@ export interface ICourseChapterPage {}
 
 const CourseChapterPage: React.FC<ICourseChapterPage> = () => {
   const navigateWithTransition = useTransitionNavigationHandler();
-  const router = useRouter();
+  const navigate = useNavigate();
 
   const params = useParams();
   const courseId = parseId(params?.courseId);
@@ -39,9 +32,9 @@ const CourseChapterPage: React.FC<ICourseChapterPage> = () => {
 
   useEffect(() => {
     if (courseId === undefined || chapterId === undefined) {
-      router.replace("/courses");
+      navigate("/courses", { replace: true });
     }
-  }, [chapterId, courseId, router]);
+  }, [chapterId, courseId, navigate]);
 
   const sections = useMemo(() => chapter?.sections ?? [], [chapter?.sections]);
 

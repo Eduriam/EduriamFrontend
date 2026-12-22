@@ -1,15 +1,17 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import { NoticeType } from "infrastructure/api/generated/models";
 
-import ChestRewardNotice, { type ChestRewardNoticeProps } from "./ChestRewardNotice";
+import ChestRewardNotice, {
+  type ChestRewardNoticeProps,
+} from "./ChestRewardNotice";
 
 export default {
   title: "notices/ChestRewardNotice",
   component: ChestRewardNotice,
-} as ComponentMeta<typeof ChestRewardNotice>;
+} as Meta<typeof ChestRewardNotice>;
 
-const Template: ComponentStory<typeof ChestRewardNotice> = (args) => (
+const Template: StoryFn<typeof ChestRewardNotice> = (args) => (
   <ChestRewardNotice {...args} />
 );
 
@@ -26,5 +28,3 @@ Base.args = {
     reward: 10,
   },
 } as ChestRewardNoticeProps;
-
-

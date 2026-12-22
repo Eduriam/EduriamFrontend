@@ -1,9 +1,9 @@
-"use client";
-
-import Stack from "@mui/material/Stack";
 import Box from "@mui/material/Box";
+import Stack from "@mui/material/Stack";
 
-import LeagueIcon, { type LeagueIconVariant } from "components/leaderboard/LeagueIcon";
+import LeagueIcon, {
+  type LeagueIconVariant,
+} from "components/leaderboard/LeagueIcon";
 import {
   LEAGUE_ORDER,
   type RankedLeagueVariant,
@@ -25,7 +25,9 @@ type LeagueShelfSlot =
 const DISPLAY_SLOT_OFFSETS = [-2, -1, 0, 1, 2] as const;
 const HIGHLIGHTED_LEAGUE_INDEX = DISPLAY_SLOT_OFFSETS.indexOf(0);
 
-function getVisibleSlots(currentLeague: RankedLeagueVariant | null): LeagueShelfSlot[] {
+function getVisibleSlots(
+  currentLeague: RankedLeagueVariant | null,
+): LeagueShelfSlot[] {
   if (!currentLeague) {
     return DISPLAY_SLOT_OFFSETS.map((_, index) => {
       if (index < HIGHLIGHTED_LEAGUE_INDEX) {

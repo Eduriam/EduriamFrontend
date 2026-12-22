@@ -1,4 +1,4 @@
-import type { ComponentMeta, ComponentStory } from "@storybook/react";
+import type { Meta, StoryFn } from "@storybook/react";
 
 import CourseLogo, {
   type CourseLogoProps,
@@ -22,13 +22,11 @@ export default {
       },
     },
   },
-} as ComponentMeta<typeof CourseLogo>;
+} as Meta<typeof CourseLogo>;
 
-const Template: ComponentStory<typeof CourseLogo> = (args) => (
-  <CourseLogo {...args} />
-);
+const Template: StoryFn<typeof CourseLogo> = (args) => <CourseLogo {...args} />;
 
-export const Default: ComponentStory<typeof CourseLogo> = Template.bind({});
+export const Default: StoryFn<typeof CourseLogo> = Template.bind({});
 Default.args = {
   variant: "html",
   size: "large",

@@ -1,15 +1,13 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import ShopNavbar, { type ShopNavbarProps } from "./ShopNavbar";
 
 export default {
   title: "shop/ShopNavbar",
   component: ShopNavbar,
-} as ComponentMeta<typeof ShopNavbar>;
+} as Meta<typeof ShopNavbar>;
 
-const Template: ComponentStory<typeof ShopNavbar> = (args) => (
-  <ShopNavbar {...args} />
-);
+const Template: StoryFn<typeof ShopNavbar> = (args) => <ShopNavbar {...args} />;
 
 export const WithClose = Template.bind({});
 WithClose.args = {

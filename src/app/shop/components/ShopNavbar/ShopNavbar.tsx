@@ -1,5 +1,3 @@
-"use client";
-
 import { IconButton, type IconName, Illustration } from "@eduriam/ui-core";
 
 import AppBar from "@mui/material/AppBar";

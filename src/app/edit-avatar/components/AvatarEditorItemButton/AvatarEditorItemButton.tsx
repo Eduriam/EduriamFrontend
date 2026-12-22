@@ -1,10 +1,9 @@
-"use client";
-
 import { Card } from "@eduriam/ui-core";
+import { useElementSize } from "util/hooks/useElementSize";
+
 import Stack from "@mui/material/Stack";
 
 import Avatar, { type AvatarDefinition } from "components/avatar/Avatar";
-import { useElementSize } from "util/hooks/useElementSize";
 
 export interface IAvatarEditorItemButton {
   preview: AvatarDefinition;

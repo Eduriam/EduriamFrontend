@@ -1,6 +1,5 @@
 import { ReactNode, useEffect } from "react";
-
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 
 import LoadingScreen from "components/loading/LoadingScreen/LoadingScreen";
 
@@ -14,13 +13,13 @@ const UnauthenticatedOnlyRoute: React.FC<IUnauthenticatedOnlyRoute> = ({
   children,
 }) => {
   const { user, loading } = useAuth();
-  const router = useRouter();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!loading && user) {
-      router.push(user.accountInitialized ? "/" : "/onboarding");
+      navigate(user.accountInitialized ? "/" : "/onboarding");
     }
-  }, [loading, user, router]);
+  }, [loading, user, navigate]);
 
   return <>{loading || user ? <LoadingScreen /> : children}</>;
 };

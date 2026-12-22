@@ -1,4 +1,4 @@
-import type { ComponentMeta, ComponentStory } from "@storybook/react";
+import type { Meta, StoryFn } from "@storybook/react";
 
 import LeaveAvatarEditorDrawer, {
   type ILeaveAvatarEditorDrawer,
@@ -7,9 +7,9 @@ import LeaveAvatarEditorDrawer, {
 export default {
   title: "pages/edit-avatar/LeaveAvatarEditorDrawer",
   component: LeaveAvatarEditorDrawer,
-} as ComponentMeta<typeof LeaveAvatarEditorDrawer>;
+} as Meta<typeof LeaveAvatarEditorDrawer>;
 
-const Template: ComponentStory<typeof LeaveAvatarEditorDrawer> = (args) => (
+const Template: StoryFn<typeof LeaveAvatarEditorDrawer> = (args) => (
   <LeaveAvatarEditorDrawer {...args} />
 );
 

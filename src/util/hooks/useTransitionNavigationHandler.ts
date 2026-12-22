@@ -1,18 +1,13 @@
-"use client";
-
+import { PREMIUM_MESSAGES, getPremiumRoute } from "app/premium/premiumMessages";
 import theme from "styles/theme";
 
 import { useCallback } from "react";
-
-import { useTransitionRouter } from "next-view-transitions";
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 
 import useMediaQuery from "@mui/material/useMediaQuery";
 
 import { UserRole } from "infrastructure/api/generated/models";
 import useAuth from "infrastructure/services/AuthProvider";
-
-import { PREMIUM_MESSAGES, getPremiumRoute } from "app/premium/premiumMessages";
 
 type TransitionDirection = "forward" | "back";
 
@@ -22,8 +17,7 @@ export type TransitionNavigationOptions = {
 
 const useTransitionNavigationHandler = () => {
   const mobile = useMediaQuery(theme.breakpoints.down("sm"));
-  const router = useRouter();
-  const transitionRouter = useTransitionRouter();
+  const navigate = useNavigate();
   const { user } = useAuth();
 
   const setTransitionDirection = useCallback(
@@ -49,58 +43,14 @@ const useTransitionNavigationHandler = () => {
     [user],
   );
 
-  const push = useCallback(
-    (path: string) => {
-      const resolvedPath = resolveNavigationPath(path);
-
-      if (mobile) {
-        setTransitionDirection("forward");
-        transitionRouter.push(resolvedPath);
-        return;
-      }
-
-      router.push(resolvedPath);
-    },
-    [
-      mobile,
-      resolveNavigationPath,
-      router,
-      setTransitionDirection,
-      transitionRouter,
-    ],
-  );
-
-  const back = useCallback(
-    (path: string) => {
-      const resolvedPath = resolveNavigationPath(path);
-
-      if (mobile) {
-        setTransitionDirection("back");
-        transitionRouter.push(resolvedPath);
-        return;
-      }
-
-      router.push(resolvedPath);
-    },
-    [
-      mobile,
-      resolveNavigationPath,
-      router,
-      setTransitionDirection,
-      transitionRouter,
-    ],
-  );
-
   return useCallback(
     (path: string, options?: TransitionNavigationOptions) => () => {
-      if (options?.direction === "back") {
-        back(path);
-        return;
+      if (mobile) {
+        setTransitionDirection(options?.direction ?? "forward");
       }
-
-      push(path);
+      void navigate(resolveNavigationPath(path), { viewTransition: mobile });
     },
-    [back, push],
+    [mobile, navigate, resolveNavigationPath, setTransitionDirection],
   );
 };
 

@@ -1,12 +1,9 @@
-"use client";
-
 import { Chip, Drawer, LargeButton, Paragraph } from "@eduriam/ui-core";
 import { useTranslation } from "i18n/client";
 
 import * as React from "react";
-
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
@@ -32,11 +29,11 @@ const CourseDetailsDrawer: React.FC<ICourseDetailsDrawer> = ({
   "data-test": dataTest = "course-details-drawer",
 }) => {
   const { t } = useTranslation("common");
-  const router = useRouter();
+  const navigate = useNavigate();
 
   const handleManageCourses = () => {
     onClose();
-    router.push("/settings/courses");
+    navigate("/settings/courses");
   };
 
   const drawerContent = (
@@ -58,7 +55,7 @@ const CourseDetailsDrawer: React.FC<ICourseDetailsDrawer> = ({
             {prerequisites.map((item) => (
               <Link
                 key={item.id}
-                href={`/courses/${item.id}`}
+                to={`/courses/${item.id}`}
                 style={{ textDecoration: "none" }}
               >
                 <Chip
@@ -112,4 +109,3 @@ const CourseDetailsDrawer: React.FC<ICourseDetailsDrawer> = ({
 };
 
 export default CourseDetailsDrawer;
-

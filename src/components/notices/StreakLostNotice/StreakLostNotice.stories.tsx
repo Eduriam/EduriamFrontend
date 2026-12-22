@@ -1,15 +1,17 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import { NoticeType } from "infrastructure/api/generated/models";
 
-import StreakLostNotice, { type StreakLostNoticeProps } from "./StreakLostNotice";
+import StreakLostNotice, {
+  type StreakLostNoticeProps,
+} from "./StreakLostNotice";
 
 export default {
   title: "notices/StreakLostNotice",
   component: StreakLostNotice,
-} as ComponentMeta<typeof StreakLostNotice>;
+} as Meta<typeof StreakLostNotice>;
 
-const Template: ComponentStory<typeof StreakLostNotice> = (args) => (
+const Template: StoryFn<typeof StreakLostNotice> = (args) => (
   <StreakLostNotice {...args} />
 );
 
@@ -22,4 +24,3 @@ Base.args = {
     previousStreakDays: 47,
   },
 } as StreakLostNoticeProps;
-

@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import {
   AchievementType,
@@ -12,9 +12,9 @@ import AchievementEarnedNotice, {
 export default {
   title: "notices/AchievementEarnedNotice",
   component: AchievementEarnedNotice,
-} as ComponentMeta<typeof AchievementEarnedNotice>;
+} as Meta<typeof AchievementEarnedNotice>;
 
-const Template: ComponentStory<typeof AchievementEarnedNotice> = (args) => (
+const Template: StoryFn<typeof AchievementEarnedNotice> = (args) => (
   <AchievementEarnedNotice {...args} />
 );
 

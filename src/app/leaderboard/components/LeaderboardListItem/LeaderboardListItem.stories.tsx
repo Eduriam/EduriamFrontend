@@ -1,4 +1,4 @@
-import type { ComponentMeta, ComponentStory } from "@storybook/react";
+import type { Meta, StoryFn } from "@storybook/react";
 
 import LeaderboardListItem, {
   type ILeaderboardListItem,
@@ -11,9 +11,9 @@ import {
 export default {
   title: "pages/leaderboard/LeaderboardListItem",
   component: LeaderboardListItem,
-} as ComponentMeta<typeof LeaderboardListItem>;
+} as Meta<typeof LeaderboardListItem>;
 
-const Template: ComponentStory<typeof LeaderboardListItem> = (args) => (
+const Template: StoryFn<typeof LeaderboardListItem> = (args) => (
   <LeaderboardListItem {...args} />
 );
 

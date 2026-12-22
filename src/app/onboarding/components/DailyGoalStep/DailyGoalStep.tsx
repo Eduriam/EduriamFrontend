@@ -1,5 +1,3 @@
-"use client";
-
 import type { LargeRadioButtonOption } from "@eduriam/ui-core";
 import {
   ContentContainer,
@@ -41,18 +39,16 @@ const DailyGoalStep: React.FC<IDailyGoalStepProps> = ({
   const { t: tForm } = useTranslation("form");
   const { t: tCommon } = useTranslation("common");
 
-  const options: LargeRadioButtonOption[] = DAILY_GOAL_OPTIONS.map(
-    (opt) => ({
-      id: opt.id,
-      text: tForm(
-        `accountSetup.goalSelectOptions.${GOAL_OPTION_KEY[opt.id]}.name`,
-      ),
-      subText: tForm(
-        `accountSetup.goalSelectOptions.${GOAL_OPTION_KEY[opt.id]}.description`,
-      ),
-      "data-test": opt.id,
-    }),
-  );
+  const options: LargeRadioButtonOption[] = DAILY_GOAL_OPTIONS.map((opt) => ({
+    id: opt.id,
+    text: tForm(
+      `accountSetup.goalSelectOptions.${GOAL_OPTION_KEY[opt.id]}.name`,
+    ),
+    subText: tForm(
+      `accountSetup.goalSelectOptions.${GOAL_OPTION_KEY[opt.id]}.description`,
+    ),
+    "data-test": opt.id,
+  }));
 
   const handleChange = (id: string) => {
     const opt = DAILY_GOAL_OPTIONS.find((o) => o.id === id);
@@ -64,10 +60,7 @@ const DailyGoalStep: React.FC<IDailyGoalStepProps> = ({
   return (
     <ContentContainer width="small" justifyContent="space-between">
       <Stack spacing={6} data-test="daily-goal-section">
-        <Header
-          variant="section"
-          text={tForm("onboarding.dailyGoalTitle")}
-        />
+        <Header variant="section" text={tForm("onboarding.dailyGoalTitle")} />
         <Box sx={{ mt: 2 }}>
           <LargeRadioButtonGroup
             data-test="daily-goal-radio-group"

@@ -1,13 +1,13 @@
-import type { ComponentMeta, ComponentStory } from "@storybook/react";
+import type { Meta, StoryFn } from "@storybook/react";
 
 import LeaguesShelf, { type ILeaguesShelf } from "./LeaguesShelf";
 
 export default {
   title: "pages/leaderboard/LeaguesShelf",
   component: LeaguesShelf,
-} as ComponentMeta<typeof LeaguesShelf>;
+} as Meta<typeof LeaguesShelf>;
 
-const Template: ComponentStory<typeof LeaguesShelf> = (args) => (
+const Template: StoryFn<typeof LeaguesShelf> = (args) => (
   <LeaguesShelf {...args} />
 );
 

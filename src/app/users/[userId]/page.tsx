@@ -1,5 +1,3 @@
-"use client";
-
 import {
   BasicNavbar,
   ContentContainer,
@@ -13,8 +11,7 @@ import { parseRequiredId } from "util/functions/api";
 import useTransitionNavigationHandler from "util/hooks/useTransitionNavigationHandler";
 
 import { useEffect, useState } from "react";
-
-import { useRouter } from "next/navigation";
+import { useNavigate, useParams } from "react-router-dom";
 
 import Box from "@mui/material/Box";
 import Divider from "@mui/material/Divider";
@@ -43,14 +40,9 @@ import {
   toAchievementTitleKey,
 } from "./util/achievementUtils";
 
-export interface IUsersPage {
-  params: {
-    userId: string;
-  };
-}
-
-const UsersPage: React.FC<IUsersPage> = ({ params }) => {
-  const router = useRouter();
+const UsersPage: React.FC = () => {
+  const params = useParams();
+  const navigate = useNavigate();
   const userId = parseRequiredId(params.userId);
   const safeUserId = userId ?? 0;
   const { userProfile, mutate } = UsersService.useUser(safeUserId);
@@ -73,9 +65,9 @@ const UsersPage: React.FC<IUsersPage> = ({ params }) => {
 
   useEffect(() => {
     if (userId === null) {
-      router.replace("/");
+      navigate("/", { replace: true });
     }
-  }, [router, userId]);
+  }, [navigate, userId]);
 
   const handleFollowChange = (isFollowed: boolean) => {
     if (!userProfile || !user?.id || userId === null) {
@@ -259,7 +251,9 @@ const UsersPage: React.FC<IUsersPage> = ({ params }) => {
             direction="row"
             justifyContent="space-between"
             alignItems="center"
-            onClick={navigateWithTransition(`/users/${safeUserId}/achievements`)}
+            onClick={navigateWithTransition(
+              `/users/${safeUserId}/achievements`,
+            )}
             sx={{
               width: "100%",
               border: "none",

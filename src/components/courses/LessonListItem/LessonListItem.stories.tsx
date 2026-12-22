@@ -1,5 +1,5 @@
 import { action } from "@storybook/addon-actions";
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import LessonListItem, {
   type ILessonListItem,
@@ -19,9 +19,9 @@ export default {
     },
     onClick: { action: "clicked" },
   },
-} as ComponentMeta<typeof LessonListItem>;
+} as Meta<typeof LessonListItem>;
 
-const Template: ComponentStory<typeof LessonListItem> = (args) => (
+const Template: StoryFn<typeof LessonListItem> = (args) => (
   <LessonListItem {...args} />
 );
 

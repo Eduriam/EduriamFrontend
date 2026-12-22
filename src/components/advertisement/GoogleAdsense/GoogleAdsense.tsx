@@ -3,7 +3,7 @@ import { useEffect } from "react";
 export interface IGoogleAdsense {}
 
 const GoogleAdsense: React.FC<IGoogleAdsense> = () => {
-  const adClient = process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_ID;
+  const adClient = import.meta.env.VITE_GOOGLE_ADSENSE_ID;
 
   useEffect(() => {
     if (!adClient) {

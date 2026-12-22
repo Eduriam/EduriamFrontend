@@ -1,5 +1,3 @@
-"use client";
-
 import { TextField, type TextFieldProps } from "@eduriam/ui-core";
 
 import { useState } from "react";

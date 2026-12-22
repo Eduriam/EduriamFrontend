@@ -1,12 +1,9 @@
-"use client";
-
 import { ContentContainer, PageRoot } from "@eduriam/ui-core";
 import { useTranslation } from "i18n/client";
 import { parseRequiredId } from "util/functions/api";
 
 import { useEffect } from "react";
-
-import { useRouter } from "next/navigation";
+import { useNavigate, useParams } from "react-router-dom";
 
 import { Stack } from "@mui/material";
 import Divider from "@mui/material/Divider";
@@ -18,14 +15,9 @@ import { UsersService } from "infrastructure/services/users/UsersService";
 
 import CourseListItem from "../components/CourseListItem/CourseListItem";
 
-export interface IUsersCoursesPage {
-  params: {
-    userId: string;
-  };
-}
-
-const UsersCoursesPage: React.FC<IUsersCoursesPage> = ({ params }) => {
-  const router = useRouter();
+const UsersCoursesPage: React.FC = () => {
+  const params = useParams();
+  const navigate = useNavigate();
   const userId = parseRequiredId(params.userId);
   const safeUserId = userId ?? 0;
   const { userProfile } = UsersService.useUser(safeUserId);
@@ -35,9 +27,9 @@ const UsersCoursesPage: React.FC<IUsersCoursesPage> = ({ params }) => {
 
   useEffect(() => {
     if (userId === null) {
-      router.replace("/");
+      navigate("/", { replace: true });
     }
-  }, [router, userId]);
+  }, [navigate, userId]);
 
   return (
     <PageRoot>

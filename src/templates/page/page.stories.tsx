@@ -1,4 +1,6 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
+
+import { Route, Routes } from "react-router-dom";
 
 import Layout from "./layout";
 import BaseTemplatePage, { IBaseTemplatePage } from "./page";
@@ -9,13 +11,15 @@ export default {
   component: BaseTemplatePage,
   // More on argTypes: https://storybook.js.org/docs/react/api/argtypes
   argTypes: {},
-} as ComponentMeta<typeof BaseTemplatePage>;
+} as Meta<typeof BaseTemplatePage>;
 
 // More on component templates: https://storybook.js.org/docs/react/writing-stories/introduction#using-args
-const Template: ComponentStory<typeof BaseTemplatePage> = (args) => (
-  <Layout {...args}>
-    <BaseTemplatePage {...args} />
-  </Layout>
+const Template: StoryFn<typeof BaseTemplatePage> = (args) => (
+  <Routes>
+    <Route element={<Layout />}>
+      <Route index element={<BaseTemplatePage {...args} />} />
+    </Route>
+  </Routes>
 );
 
 export const Base = Template.bind({});

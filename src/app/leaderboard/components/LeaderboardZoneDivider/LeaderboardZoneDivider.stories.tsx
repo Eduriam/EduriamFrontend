@@ -1,4 +1,4 @@
-import type { ComponentMeta, ComponentStory } from "@storybook/react";
+import type { Meta, StoryFn } from "@storybook/react";
 
 import LeaderboardZoneDivider, {
   type ILeaderboardZoneDivider,
@@ -20,9 +20,9 @@ export default {
       },
     },
   },
-} as ComponentMeta<typeof LeaderboardZoneDivider>;
+} as Meta<typeof LeaderboardZoneDivider>;
 
-const Template: ComponentStory<typeof LeaderboardZoneDivider> = (args) => (
+const Template: StoryFn<typeof LeaderboardZoneDivider> = (args) => (
   <LeaderboardZoneDivider {...args} />
 );
 

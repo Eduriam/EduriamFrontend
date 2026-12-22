@@ -1,5 +1,3 @@
-﻿"use client";
-
 import { ContentContainer, PageRoot } from "@eduriam/ui-core";
 import ShopItem from "app/shop/components/ShopItem/ShopItem";
 import ShopItemDetailsDrawer from "app/shop/components/ShopItemDetailsDrawer/ShopItemDetailsDrawer";
@@ -46,17 +44,15 @@ const ShopPage: React.FC<IShopPage> = () => {
   const navigateWithTransition = useTransitionNavigationHandler();
   const { user, mutateUser } = useAuth();
   const { setError } = useErrorHandler();
-  const { shopItems = [], mutate: mutateShopItems } = ShopService.useShopItems();
+  const { shopItems = [], mutate: mutateShopItems } =
+    ShopService.useShopItems();
   const { ownedShopItems = [], mutate: mutateOwnedShopItems } =
     ShopService.useOwnedShopItems();
 
   const [selectedItemId, setSelectedItemId] = useState<Id | null>(null);
 
   const streakFreezeItems = useMemo(
-    () =>
-      shopItems.filter(
-        (item) => item.type === ShopItemType.StreakFreeze,
-      ),
+    () => shopItems.filter((item) => item.type === ShopItemType.StreakFreeze),
     [shopItems],
   );
 

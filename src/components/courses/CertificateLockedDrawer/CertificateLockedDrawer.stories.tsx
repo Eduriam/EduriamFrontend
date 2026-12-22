@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import CertificateLockedDrawer, {
   type ICertificateLockedDrawer,
@@ -15,9 +15,9 @@ export default {
     },
     onClose: { action: "close" },
   },
-} as ComponentMeta<typeof CertificateLockedDrawer>;
+} as Meta<typeof CertificateLockedDrawer>;
 
-const Template: ComponentStory<typeof CertificateLockedDrawer> = (args) => (
+const Template: StoryFn<typeof CertificateLockedDrawer> = (args) => (
   <CertificateLockedDrawer {...args} />
 );
 

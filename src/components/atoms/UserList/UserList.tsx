@@ -1,5 +1,3 @@
-"use client";
-
 import { Icon } from "@eduriam/ui-core";
 import { buildShopAvatar } from "app/shop/utils/avatar";
 import type { Id } from "domain/models/types/core";

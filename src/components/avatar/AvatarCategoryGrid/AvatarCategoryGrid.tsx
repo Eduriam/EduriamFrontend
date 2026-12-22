@@ -1,13 +1,11 @@
-"use client";
-
 import { useTranslation } from "i18n/client";
 
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 
+import ResponsiveItemGrid from "components/ResponsiveItemGrid/ResponsiveItemGrid";
 import type { AvatarDefinition } from "components/avatar/Avatar";
 import AvatarCategoryButton from "components/avatar/AvatarCategoryButton/AvatarCategoryButton";
-import ResponsiveItemGrid from "components/ResponsiveItemGrid/ResponsiveItemGrid";
 
 export interface AvatarCategoryGridItem {
   id: string;

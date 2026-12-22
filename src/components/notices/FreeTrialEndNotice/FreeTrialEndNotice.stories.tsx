@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import { NoticeType } from "infrastructure/api/generated/models";
 
@@ -9,9 +9,9 @@ import FreeTrialEndNotice, {
 export default {
   title: "notices/FreeTrialEndNotice",
   component: FreeTrialEndNotice,
-} as ComponentMeta<typeof FreeTrialEndNotice>;
+} as Meta<typeof FreeTrialEndNotice>;
 
-const Template: ComponentStory<typeof FreeTrialEndNotice> = (args) => (
+const Template: StoryFn<typeof FreeTrialEndNotice> = (args) => (
   <FreeTrialEndNotice {...args} />
 );
 
@@ -24,4 +24,3 @@ Base.args = {
     daysLeft: 3,
   },
 } as FreeTrialEndNoticeProps;
-

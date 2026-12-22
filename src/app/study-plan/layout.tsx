@@ -1,14 +1,13 @@
-"use client";
+import { Outlet } from "react-router-dom";
 
 import ProtectedRoute from "components/layouts/authentication/ProtectedRoute/ProtectedRoute";
 
-export interface IStudyPlanLayout {
-  children: React.ReactNode;
-}
-
-const StudyPlanLayout: React.FC<IStudyPlanLayout> = ({ children }) => {
-  return <ProtectedRoute>{children}</ProtectedRoute>;
+const StudyPlanLayout: React.FC = () => {
+  return (
+    <ProtectedRoute>
+      <Outlet />
+    </ProtectedRoute>
+  );
 };
 
 export default StudyPlanLayout;
-

@@ -1,5 +1,3 @@
-"use client";
-
 import {
   BasicNavbar,
   ContentContainer,
@@ -14,7 +12,6 @@ import Typography from "@mui/material/Typography";
 
 import type { UserAchievementModel } from "infrastructure/api/generated/models";
 
-import AchievementBadge from "../AchievementBadge/AchievementBadge";
 import {
   type AchievementDialogTextState,
   isAchievementCompleted,
@@ -23,6 +20,7 @@ import {
   toAchievementDialogTextKey,
   toAchievementTitleKey,
 } from "../../util/achievementUtils";
+import AchievementBadge from "../AchievementBadge/AchievementBadge";
 
 export interface AchievementDialogProps {
   achievement?: UserAchievementModel;
@@ -54,7 +52,8 @@ const AchievementDialog: React.FC<AchievementDialogProps> = ({
   const achievedGoal = toAchievementAchievedGoal(achievement);
   const nextGoal = achievement.nextGoal ?? achievedGoal;
   const progressTarget = nextGoal;
-  const showProgress = isOwnProfile && !completedAllLevels && progressTarget > 0;
+  const showProgress =
+    isOwnProfile && !completedAllLevels && progressTarget > 0;
   const progressValue = toProgressPercentage(
     achievement.currentValue,
     progressTarget,

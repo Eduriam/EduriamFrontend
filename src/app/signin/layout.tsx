@@ -1,13 +1,13 @@
-"use client";
+import { Outlet } from "react-router-dom";
 
 import UnauthenticatedOnlyRoute from "components/layouts/authentication/UnauthenticatedOnlyRoute/UnauthenticatedOnlyRoute";
 
-export interface ILayout {
-  children: React.ReactNode;
-}
-
-const Layout: React.FC<ILayout> = ({ children }) => {
-  return <UnauthenticatedOnlyRoute>{children}</UnauthenticatedOnlyRoute>;
+const Layout: React.FC = () => {
+  return (
+    <UnauthenticatedOnlyRoute>
+      <Outlet />
+    </UnauthenticatedOnlyRoute>
+  );
 };
 
 export default Layout;

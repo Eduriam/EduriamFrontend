@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import ProtectedRoute, { IProtectedRoute } from "./ProtectedRoute";
 import { mockProtectedRouteProps } from "./ProtectedRoute.mocks";
@@ -8,10 +8,10 @@ export default {
   component: ProtectedRoute,
   // More on argTypes: https://storybook.js.org/docs/react/api/argtypes
   argTypes: {},
-} as ComponentMeta<typeof ProtectedRoute>;
+} as Meta<typeof ProtectedRoute>;
 
 // More on component templates: https://storybook.js.org/docs/react/writing-stories/introduction#using-args
-const Template: ComponentStory<typeof ProtectedRoute> = (args) => (
+const Template: StoryFn<typeof ProtectedRoute> = (args) => (
   <ProtectedRoute {...args} />
 );
 

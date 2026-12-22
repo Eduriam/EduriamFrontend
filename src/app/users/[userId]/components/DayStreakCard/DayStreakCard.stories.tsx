@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import DayStreakCard, { type IDayStreakCard } from "./DayStreakCard";
 import { mockDayStreakCardProps } from "./DayStreakCard.mocks";
@@ -7,9 +7,9 @@ export default {
   title: "pages/users/[userId]/DayStreakCard",
   component: DayStreakCard,
   argTypes: {},
-} as ComponentMeta<typeof DayStreakCard>;
+} as Meta<typeof DayStreakCard>;
 
-const Template: ComponentStory<typeof DayStreakCard> = (args) => (
+const Template: StoryFn<typeof DayStreakCard> = (args) => (
   <DayStreakCard {...args} />
 );
 

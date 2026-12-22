@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import CourseDetailsDrawer, {
   type ICourseDetailsDrawer,
@@ -8,9 +8,9 @@ import { mockCourseDetailsDrawerProps } from "./CourseDetailsDrawer.mocks";
 export default {
   title: "courses/CourseDetailsDrawer",
   component: CourseDetailsDrawer,
-} as ComponentMeta<typeof CourseDetailsDrawer>;
+} as Meta<typeof CourseDetailsDrawer>;
 
-const Template: ComponentStory<typeof CourseDetailsDrawer> = (args) => (
+const Template: StoryFn<typeof CourseDetailsDrawer> = (args) => (
   <CourseDetailsDrawer {...args} />
 );
 

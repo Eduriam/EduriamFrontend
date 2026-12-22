@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Chip,
   ContentContainer,
@@ -14,8 +12,7 @@ import { parseId } from "util/functions/api";
 import useTransitionNavigationHandler from "util/hooks/useTransitionNavigationHandler";
 
 import { useEffect, useState } from "react";
-
-import { useParams, useRouter } from "next/navigation";
+import { useNavigate, useParams } from "react-router-dom";
 
 import { Box, Typography } from "@mui/material";
 import Stack from "@mui/material/Stack";
@@ -41,7 +38,7 @@ export interface ILearningPathPage {}
 const LearningPathPage: React.FC<ILearningPathPage> = () => {
   const { t } = useTranslation("common");
   const navigateWithTransition = useTransitionNavigationHandler();
-  const router = useRouter();
+  const navigate = useNavigate();
   const { user } = useAuth();
 
   const params = useParams();
@@ -53,9 +50,9 @@ const LearningPathPage: React.FC<ILearningPathPage> = () => {
 
   useEffect(() => {
     if (learningPathId === undefined) {
-      router.replace("/courses");
+      navigate("/courses", { replace: true });
     }
-  }, [learningPathId, router]);
+  }, [learningPathId, navigate]);
 
   const [isDetailsDrawerOpen, setIsDetailsDrawerOpen] = useState(false);
   const [isCertificateDrawerOpen, setIsCertificateDrawerOpen] = useState(false);

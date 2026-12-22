@@ -1,4 +1,4 @@
-import type { ComponentMeta, ComponentStory } from "@storybook/react";
+import type { Meta, StoryFn } from "@storybook/react";
 
 import LearningPathCard, { ILearningPathCard } from "./LearningPathCard";
 import { mockLearningPathCardProps } from "./LearningPathCard.mocks";
@@ -7,9 +7,9 @@ export default {
   title: "courses/LearningPathCard",
   component: LearningPathCard,
   argTypes: {},
-} as ComponentMeta<typeof LearningPathCard>;
+} as Meta<typeof LearningPathCard>;
 
-const Template: ComponentStory<typeof LearningPathCard> = (args) => (
+const Template: StoryFn<typeof LearningPathCard> = (args) => (
   <LearningPathCard {...args} />
 );
 

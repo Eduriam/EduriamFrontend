@@ -1,8 +1,5 @@
-"use client";
-
-import type { Id } from "domain/models/types/core";
-
 import { ContentContainer, PageRoot } from "@eduriam/ui-core";
+import type { Id } from "domain/models/types/core";
 import { useTranslation } from "i18n/client";
 import useTransitionNavigationHandler from "util/hooks/useTransitionNavigationHandler";
 
@@ -99,9 +96,7 @@ const SearchPagePage: React.FC<ISearchPagePage> = () => {
   return (
     <PageRoot data-test="search-page">
       <PageNavigation
-        topNavigation={
-          <BackNavbar withTransition route="/" />
-        }
+        topNavigation={<BackNavbar withTransition route="/" />}
         mainNavigation="hidden"
       />
 

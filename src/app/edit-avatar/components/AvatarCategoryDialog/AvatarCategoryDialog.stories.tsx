@@ -1,5 +1,4 @@
-import type { ComponentMeta, ComponentStory } from "@storybook/react";
-
+import type { Meta, StoryFn } from "@storybook/react";
 import { buildShopAvatar } from "app/shop/utils/avatar";
 
 import {
@@ -14,9 +13,9 @@ import AvatarCategoryDialog, {
 export default {
   title: "pages/edit-avatar/AvatarCategoryDialog",
   component: AvatarCategoryDialog,
-} as ComponentMeta<typeof AvatarCategoryDialog>;
+} as Meta<typeof AvatarCategoryDialog>;
 
-const Template: ComponentStory<typeof AvatarCategoryDialog> = (args) => (
+const Template: StoryFn<typeof AvatarCategoryDialog> = (args) => (
   <AvatarCategoryDialog {...args} />
 );
 

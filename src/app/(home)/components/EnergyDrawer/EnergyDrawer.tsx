@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Drawer,
   Illustration,
@@ -53,7 +51,8 @@ const EnergyDrawer: React.FC<IEnergyDrawerProps> = ({
   progressValue,
   "data-test": dataTest,
   "data-test-unlock": dataTestUnlock,
-  "data-test-premium-message": dataTestPremiumMessage = "premium-energy-message-section",
+  "data-test-premium-message":
+    dataTestPremiumMessage = "premium-energy-message-section",
   isPremiumUser = false,
   onUnlockUnlimited,
 }) => {
@@ -102,7 +101,9 @@ const EnergyDrawer: React.FC<IEnergyDrawerProps> = ({
               color="text.secondary"
               data-test={isPremiumUser ? dataTestPremiumMessage : undefined}
             >
-              {isPremiumUser ? t("energy.premiumSubtitle") : t("energy.subtitle")}
+              {isPremiumUser
+                ? t("energy.premiumSubtitle")
+                : t("energy.subtitle")}
             </Typography>
           </Stack>
         </Stack>

@@ -1,5 +1,3 @@
-"use client";
-
 import {
   ContentContainer,
   Header,
@@ -11,8 +9,7 @@ import { useTranslation } from "i18n/client";
 import useTransitionNavigationHandler from "util/hooks/useTransitionNavigationHandler";
 
 import { useEffect } from "react";
-
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
@@ -25,14 +22,14 @@ export interface IWelcomePage {}
 const WelcomePage: React.FC<IWelcomePage> = () => {
   const { user, loading } = useAuth();
   const { t } = useTranslation("common");
-  const router = useRouter();
+  const navigate = useNavigate();
   const navigateWithTransition = useTransitionNavigationHandler();
 
   useEffect(() => {
     if (!loading && user) {
-      router.replace("/");
+      navigate("/", { replace: true });
     }
-  }, [loading, user, router]);
+  }, [loading, user, navigate]);
 
   return (
     <PageRoot data-test="welcome-page">

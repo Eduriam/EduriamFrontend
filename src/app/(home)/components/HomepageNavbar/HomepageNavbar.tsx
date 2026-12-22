@@ -1,5 +1,3 @@
-"use client";
-
 import {
   DESKTOP_PADDING_X,
   IconButton,

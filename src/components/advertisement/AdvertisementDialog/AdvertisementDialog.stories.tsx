@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import AdvertisementDialog, {
   type AdvertisementDialogProps,
@@ -7,9 +7,9 @@ import AdvertisementDialog, {
 export default {
   title: "advertisement/AdvertisementDialog",
   component: AdvertisementDialog,
-} as ComponentMeta<typeof AdvertisementDialog>;
+} as Meta<typeof AdvertisementDialog>;
 
-const Template: ComponentStory<typeof AdvertisementDialog> = (args) => (
+const Template: StoryFn<typeof AdvertisementDialog> = (args) => (
   <AdvertisementDialog {...args} />
 );
 

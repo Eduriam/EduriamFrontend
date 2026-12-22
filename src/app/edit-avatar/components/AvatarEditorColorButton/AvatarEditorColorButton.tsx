@@ -1,11 +1,8 @@
-"use client";
-
 import { Card } from "@eduriam/ui-core";
+import { useElementSize } from "util/hooks/useElementSize";
 
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
-
-import { useElementSize } from "util/hooks/useElementSize";
 
 export interface IAvatarEditorColorButton {
   color: string;

@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import { AvatarHair, ShopImageKind } from "infrastructure/api/generated/models";
 
@@ -25,9 +25,9 @@ const item = {
 export default {
   title: "shop/ShopItemDetailsDrawer",
   component: ShopItemDetailsDrawer,
-} as ComponentMeta<typeof ShopItemDetailsDrawer>;
+} as Meta<typeof ShopItemDetailsDrawer>;
 
-const Template: ComponentStory<typeof ShopItemDetailsDrawer> = (args) => (
+const Template: StoryFn<typeof ShopItemDetailsDrawer> = (args) => (
   <ShopItemDetailsDrawer {...args} />
 );
 

@@ -1,5 +1,3 @@
-"use client";
-
 import { ContentContainer, PageRoot } from "@eduriam/ui-core";
 import useTransitionNavigationHandler from "util/hooks/useTransitionNavigationHandler";
 

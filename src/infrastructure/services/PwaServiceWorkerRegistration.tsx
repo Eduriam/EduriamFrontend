@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect } from "react";
 
 export interface IPwaServiceWorkerRegistration {}
@@ -10,7 +8,7 @@ const PwaServiceWorkerRegistration: React.FC<
   IPwaServiceWorkerRegistration
 > = () => {
   useEffect(() => {
-    if (process.env.NODE_ENV !== "production") {
+    if (!import.meta.env.PROD) {
       return;
     }
 

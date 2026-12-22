@@ -1,5 +1,3 @@
-"use client";
-
 import {
   BasicNavbar,
   ContentContainer,
@@ -106,7 +104,10 @@ const SettingsProfilePage: React.FC = () => {
         name: draft.name,
         username: draft.username,
       });
-      await mutate(updatedSettings, optimisticMutationOption(optimisticSettings));
+      await mutate(
+        updatedSettings,
+        optimisticMutationOption(optimisticSettings),
+      );
       enqueueSnackbar(t("settings.saved"), { variant: "success" });
       setErrors([]);
     } catch (error) {
@@ -198,7 +199,9 @@ const SettingsProfilePage: React.FC = () => {
               data-test="settings-profile-username-field"
               label={t("settings.profile.username")}
               value={draft.username}
-              error={errors.includes(ApplicationProblemDetailsCode.USERNAME_TAKEN)}
+              error={errors.includes(
+                ApplicationProblemDetailsCode.USERNAME_TAKEN,
+              )}
               helperText={
                 errors.includes(ApplicationProblemDetailsCode.USERNAME_TAKEN)
                   ? t("settings.profile.usernameTaken")
@@ -213,7 +216,8 @@ const SettingsProfilePage: React.FC = () => {
               onFocus={() =>
                 setErrors((currentErrors) =>
                   currentErrors.filter(
-                    (code) => code !== ApplicationProblemDetailsCode.USERNAME_TAKEN,
+                    (code) =>
+                      code !== ApplicationProblemDetailsCode.USERNAME_TAKEN,
                   ),
                 )
               }
@@ -231,7 +235,9 @@ const SettingsProfilePage: React.FC = () => {
                 ApplicationProblemDetailsCode.EMAIL_ADDRESS_TAKEN,
               )}
               helperText={
-                errors.includes(ApplicationProblemDetailsCode.EMAIL_ADDRESS_TAKEN)
+                errors.includes(
+                  ApplicationProblemDetailsCode.EMAIL_ADDRESS_TAKEN,
+                )
                   ? t("settings.profile.emailTaken")
                   : undefined
               }
@@ -246,7 +252,8 @@ const SettingsProfilePage: React.FC = () => {
                 setErrors((currentErrors) =>
                   currentErrors.filter(
                     (code) =>
-                      code !== ApplicationProblemDetailsCode.EMAIL_ADDRESS_TAKEN,
+                      code !==
+                      ApplicationProblemDetailsCode.EMAIL_ADDRESS_TAKEN,
                   ),
                 )
               }

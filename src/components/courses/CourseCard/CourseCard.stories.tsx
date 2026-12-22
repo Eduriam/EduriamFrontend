@@ -1,4 +1,4 @@
-import type { ComponentMeta, ComponentStory } from "@storybook/react";
+import type { Meta, StoryFn } from "@storybook/react";
 
 import CourseCard, { type ICourseCard } from "./CourseCard";
 import { mockCourseCardProps } from "./CourseCard.mocks";
@@ -7,11 +7,9 @@ export default {
   title: "courses/CourseCard",
   component: CourseCard,
   argTypes: {},
-} as ComponentMeta<typeof CourseCard>;
+} as Meta<typeof CourseCard>;
 
-const Template: ComponentStory<typeof CourseCard> = (args) => (
-  <CourseCard {...args} />
-);
+const Template: StoryFn<typeof CourseCard> = (args) => <CourseCard {...args} />;
 
 export const Base = Template.bind({});
 Base.args = {

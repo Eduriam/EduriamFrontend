@@ -14,7 +14,7 @@
 
 - `features/` contains Gherkin feature files organized by feature.
 - `mock/netlify/functions/datafile.json` contains Mockoon API definitions.
-- `src/app/` contains Next.js pages.
+- `src/app/` contains React pages.
 - `src/app/<page>/components/` contains page-scoped components.
 - `src/components/` contains shared components used across pages/features.
 
@@ -30,7 +30,7 @@
 
 ### Page conventions
 
-- Keep page files in `src/app/<page>/` with `layout.tsx` and `page.tsx`.
+- Keep page files in `src/app/<page>/` with `page.tsx` and `layout.tsx` where a route layout is needed. Register pages and nested layouts in `src/router.tsx`.
 - Put top navigation bars in the page file.
 - Use reusable nav bars first (`BackNavigationBar`, `ProgressNavbar`, `BasicNavigationBar`).
 - Use `useTransitionNavigationHandler()` for route transitions.

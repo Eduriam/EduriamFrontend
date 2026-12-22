@@ -1,5 +1,3 @@
-"use client";
-
 import {
   ContentContainer,
   Header,
@@ -9,8 +7,7 @@ import {
 import { useTranslation } from "i18n/client";
 
 import { useMemo, useState } from "react";
-
-import { useRouter, useSearchParams } from "next/navigation";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -22,9 +19,9 @@ export interface IChangePasswordPage {}
 const ChangePasswordPage: React.FC<IChangePasswordPage> = () => {
   const { t } = useTranslation("form");
   const [passwordChanged, setPasswordChanged] = useState(false);
-  const router = useRouter();
+  const navigate = useNavigate();
 
-  const searchParams = useSearchParams();
+  const [searchParams] = useSearchParams();
   const resetToken = searchParams?.get("resetToken");
   const userIdParam = searchParams?.get("userId");
 
@@ -68,7 +65,7 @@ const ChangePasswordPage: React.FC<IChangePasswordPage> = () => {
               </Box>
               <LargeButton
                 variant="contained"
-                onClick={() => router.push("/signin")}
+                onClick={() => navigate("/signin")}
                 fullWidth
               >
                 {t("changePassword.signin")}
@@ -107,7 +104,7 @@ const ChangePasswordPage: React.FC<IChangePasswordPage> = () => {
               </Box>
               <LargeButton
                 variant="contained"
-                onClick={() => router.push("/signin")}
+                onClick={() => navigate("/signin")}
                 fullWidth
               >
                 {t("changePassword.signin")}

@@ -1,11 +1,7 @@
-"use client";
+import { Outlet } from "react-router-dom";
 
-export interface ILayout {
-  children: React.ReactNode;
-}
-
-const Layout: React.FC<ILayout> = ({ children }) => {
-  return <>{children}</>;
+const Layout: React.FC = () => {
+  return <Outlet />;
 };
 
 export default Layout;

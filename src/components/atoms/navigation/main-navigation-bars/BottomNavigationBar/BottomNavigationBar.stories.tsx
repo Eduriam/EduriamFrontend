@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import BottomNavigationBar, {
   IBottomNavigationBar,
@@ -10,10 +10,10 @@ export default {
   component: BottomNavigationBar,
   // More on argTypes: https://storybook.js.org/docs/react/api/argtypes
   argTypes: {},
-} as ComponentMeta<typeof BottomNavigationBar>;
+} as Meta<typeof BottomNavigationBar>;
 
 // More on component templates: https://storybook.js.org/docs/react/writing-stories/introduction#using-args
-const Template: ComponentStory<typeof BottomNavigationBar> = (args) => (
+const Template: StoryFn<typeof BottomNavigationBar> = (args) => (
   <BottomNavigationBar {...args} />
 );
 

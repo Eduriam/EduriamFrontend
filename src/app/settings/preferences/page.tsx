@@ -1,5 +1,3 @@
-"use client";
-
 import {
   ContentContainer,
   DrawerSelect,
@@ -33,27 +31,30 @@ const SettingsPreferencesPage: React.FC = () => {
 
   const selectedMode = settings?.themeMode ?? mode ?? ThemeModeValues.System;
 
-  const themeModeOptions: Array<{ value: ThemeMode; id: string; dataTest: string }> =
-    useMemo(
-      () => [
-        {
-          value: ThemeModeValues.System,
-          id: String(ThemeModeValues.System),
-          dataTest: "appearance-mode-system-option-button",
-        },
-        {
-          value: ThemeModeValues.Dark,
-          id: String(ThemeModeValues.Dark),
-          dataTest: "appearance-mode-dark-option-button",
-        },
-        {
-          value: ThemeModeValues.Light,
-          id: String(ThemeModeValues.Light),
-          dataTest: "appearance-mode-light-option-button",
-        },
-      ],
-      [],
-    );
+  const themeModeOptions: Array<{
+    value: ThemeMode;
+    id: string;
+    dataTest: string;
+  }> = useMemo(
+    () => [
+      {
+        value: ThemeModeValues.System,
+        id: String(ThemeModeValues.System),
+        dataTest: "appearance-mode-system-option-button",
+      },
+      {
+        value: ThemeModeValues.Dark,
+        id: String(ThemeModeValues.Dark),
+        dataTest: "appearance-mode-dark-option-button",
+      },
+      {
+        value: ThemeModeValues.Light,
+        id: String(ThemeModeValues.Light),
+        dataTest: "appearance-mode-light-option-button",
+      },
+    ],
+    [],
+  );
   const themeModeSections = useMemo(
     () => [
       {

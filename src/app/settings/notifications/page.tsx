@@ -1,10 +1,4 @@
-"use client";
-
-import {
-  ContentContainer,
-  PageRoot,
-  Switch,
-} from "@eduriam/ui-core";
+import { ContentContainer, PageRoot, Switch } from "@eduriam/ui-core";
 import { useTranslation } from "i18n/client";
 import { useSnackbar } from "notistack";
 

@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import { AchievementType } from "infrastructure/api/generated/models";
 
@@ -9,9 +9,9 @@ import AchievementDialog, {
 export default {
   title: "pages/users/[userId]/AchievementDialog",
   component: AchievementDialog,
-} as ComponentMeta<typeof AchievementDialog>;
+} as Meta<typeof AchievementDialog>;
 
-const Template: ComponentStory<typeof AchievementDialog> = (args) => (
+const Template: StoryFn<typeof AchievementDialog> = (args) => (
   <AchievementDialog {...args} />
 );
 

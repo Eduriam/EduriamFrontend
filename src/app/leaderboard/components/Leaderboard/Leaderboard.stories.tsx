@@ -1,4 +1,4 @@
-import type { ComponentMeta, ComponentStory } from "@storybook/react";
+import type { Meta, StoryFn } from "@storybook/react";
 
 import Leaderboard, { type ILeaderboard } from "./Leaderboard";
 import { mockLeaderboardUsers } from "./Leaderboard.mocks";
@@ -6,9 +6,9 @@ import { mockLeaderboardUsers } from "./Leaderboard.mocks";
 export default {
   title: "pages/leaderboard/Leaderboard",
   component: Leaderboard,
-} as ComponentMeta<typeof Leaderboard>;
+} as Meta<typeof Leaderboard>;
 
-const Template: ComponentStory<typeof Leaderboard> = (args) => (
+const Template: StoryFn<typeof Leaderboard> = (args) => (
   <Leaderboard {...args} />
 );
 

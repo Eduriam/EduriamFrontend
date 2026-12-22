@@ -1,12 +1,9 @@
-"use client";
-
 import { ContentContainer, LargeButton, PageRoot } from "@eduriam/ui-core";
 import { useTranslation } from "i18n/client";
 import { useSnackbar } from "notistack";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-
-import { useRouter, useSearchParams } from "next/navigation";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import { Box, CircularProgress, Stack, Typography } from "@mui/material";
 
@@ -19,7 +16,9 @@ type VerificationStatus = "loading" | "success" | "error" | "expired";
 type ResendStatus = "idle" | "loading" | "success" | "error";
 
 const isExpiredConfirmationTokenError = (error: unknown): boolean => {
-  if (error === ApplicationProblemDetailsCode.EMAIL_CONFIRMATION_TOKEN_EXPIRED) {
+  if (
+    error === ApplicationProblemDetailsCode.EMAIL_CONFIRMATION_TOKEN_EXPIRED
+  ) {
     return true;
   }
 
@@ -42,14 +41,17 @@ const isExpiredConfirmationTokenError = (error: unknown): boolean => {
   }
 
   const dataRecord = data as Record<string, unknown>;
-  return dataRecord.code === ApplicationProblemDetailsCode.EMAIL_CONFIRMATION_TOKEN_EXPIRED;
+  return (
+    dataRecord.code ===
+    ApplicationProblemDetailsCode.EMAIL_CONFIRMATION_TOKEN_EXPIRED
+  );
 };
 
 const VerifyEmailPage: React.FC<IVerifyEmailPage> = () => {
   const { t } = useTranslation("form");
   const { enqueueSnackbar } = useSnackbar();
-  const router = useRouter();
-  const searchParams = useSearchParams();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const confirmationToken =
     searchParams?.get("confirmationToken") ?? searchParams?.get("token");
   const userIdParam = searchParams?.get("userId");
@@ -104,7 +106,11 @@ const VerifyEmailPage: React.FC<IVerifyEmailPage> = () => {
   }, [confirmationToken, userId]);
 
   const handleResendConfirmation = async () => {
-    if (userId === null || resendStatus === "loading" || resendStatus === "success") {
+    if (
+      userId === null ||
+      resendStatus === "loading" ||
+      resendStatus === "success"
+    ) {
       return;
     }
 
@@ -126,7 +132,7 @@ const VerifyEmailPage: React.FC<IVerifyEmailPage> = () => {
     <Box sx={{ display: "flex", flexDirection: "column", gap: 10 }}>
       <Typography variant="body1">{t("verifyEmail.invalidLink")}</Typography>
 
-      <LargeButton variant="contained" onClick={() => router.push("/signin")}>
+      <LargeButton variant="contained" onClick={() => navigate("/signin")}>
         {t("verifyEmail.backToSignin")}
       </LargeButton>
     </Box>
@@ -152,7 +158,7 @@ const VerifyEmailPage: React.FC<IVerifyEmailPage> = () => {
           {t("verifyEmail.resendButton")}
         </LargeButton>
 
-        <LargeButton variant="outlined" onClick={() => router.push("/signin")}>
+        <LargeButton variant="outlined" onClick={() => navigate("/signin")}>
           {t("verifyEmail.backToSignin")}
         </LargeButton>
       </Stack>
@@ -181,7 +187,7 @@ const VerifyEmailPage: React.FC<IVerifyEmailPage> = () => {
 
                 <LargeButton
                   variant="contained"
-                  onClick={() => router.push("/signin")}
+                  onClick={() => navigate("/signin")}
                 >
                   {t("verifyEmail.continue")}
                 </LargeButton>

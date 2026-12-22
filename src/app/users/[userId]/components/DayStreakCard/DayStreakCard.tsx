@@ -1,5 +1,3 @@
-"use client";
-
 import { Card, Illustration } from "@eduriam/ui-core";
 import { useTranslation } from "i18n/client";
 

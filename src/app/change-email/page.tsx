@@ -1,5 +1,3 @@
-"use client";
-
 import {
   ContentContainer,
   Header,
@@ -10,8 +8,7 @@ import { useTranslation } from "i18n/client";
 import useTransitionNavigationHandler from "util/hooks/useTransitionNavigationHandler";
 
 import { useEffect, useMemo, useState } from "react";
-
-import { useSearchParams } from "next/navigation";
+import { useSearchParams } from "react-router-dom";
 
 import { Box, CircularProgress, Typography } from "@mui/material";
 
@@ -23,7 +20,7 @@ const ChangeEmailPage: React.FC<IChangeEmailPage> = () => {
   const { t } = useTranslation("form");
   const navigateWithTransition = useTransitionNavigationHandler();
 
-  const searchParams = useSearchParams();
+  const [searchParams] = useSearchParams();
   const token = searchParams?.get("token");
   const userIdParam = searchParams?.get("userId");
   const newEmail = searchParams?.get("newEmail");

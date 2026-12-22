@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 import ButtonBase from "@mui/material/ButtonBase";
 import Typography from "@mui/material/Typography";
 
@@ -50,7 +48,7 @@ const GoogleSignupButton: React.FC<IGoogleSignupButton> = ({
         },
       }}
     >
-      <Image
+      <img
         alt=""
         aria-hidden
         src={googleLogo}

@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import ChangePasswordForm, { IChangePasswordForm } from "./ChangePasswordForm";
 import { mockChangePasswordFormProps } from "./ChangePasswordForm.mocks";
@@ -8,10 +8,10 @@ export default {
   component: ChangePasswordForm,
   // More on argTypes: https://storybook.js.org/docs/react/api/argtypes
   argTypes: {},
-} as ComponentMeta<typeof ChangePasswordForm>;
+} as Meta<typeof ChangePasswordForm>;
 
 // More on component templates: https://storybook.js.org/docs/react/writing-stories/introduction#using-args
-const Template: ComponentStory<typeof ChangePasswordForm> = (args) => (
+const Template: StoryFn<typeof ChangePasswordForm> = (args) => (
   <ChangePasswordForm {...args} />
 );
 

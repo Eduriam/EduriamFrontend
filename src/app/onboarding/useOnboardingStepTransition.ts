@@ -1,5 +1,3 @@
-"use client";
-
 import { useCallback, useEffect, useState } from "react";
 
 export type TransitionDirection = "forward" | "back";
@@ -46,9 +44,7 @@ export const useOnboardingStepTransition = <TStep extends string>() => {
     ) => {
       setHasTransitioned(true);
       setLeavingStep(currentStep);
-      setLeavingShowAllCourses(
-        options?.leavingShowAllCourses ?? null,
-      );
+      setLeavingShowAllCourses(options?.leavingShowAllCourses ?? null);
       setTransitionDirection(direction);
       update();
     },

@@ -1,29 +1,19 @@
-"use client";
-
-import {
-  ContentContainer,
-  Header,
-  PageRoot,
-} from "@eduriam/ui-core";
+import { ContentContainer, Header, PageRoot } from "@eduriam/ui-core";
 import { useTranslation } from "i18n/client";
 
+import { useParams } from "react-router-dom";
+
 import Typography from "@mui/material/Typography";
+
 import BackNavbar from "components/navigation/BackNavbar/BackNavbar";
 import PageNavigation from "components/navigation/PageNavigation/PageNavigation";
 
 import { getSettingsHelpArticle } from "../content";
 
-export interface ISettingsHelpArticlePage {
-  params: {
-    articleId: string;
-  };
-}
-
-const SettingsHelpArticlePage: React.FC<ISettingsHelpArticlePage> = ({
-  params,
-}) => {
+const SettingsHelpArticlePage: React.FC = () => {
+  const params = useParams();
   const { t } = useTranslation("help");
-  const article = getSettingsHelpArticle(params.articleId);
+  const article = getSettingsHelpArticle(params.articleId ?? "");
 
   return (
     <PageRoot data-test="settings-help-article-page">

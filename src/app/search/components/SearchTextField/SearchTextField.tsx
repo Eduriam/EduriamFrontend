@@ -1,5 +1,3 @@
-"use client";
-
 import { Icon } from "@eduriam/ui-core";
 
 import InputAdornment from "@mui/material/InputAdornment";

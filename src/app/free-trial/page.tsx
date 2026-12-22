@@ -1,13 +1,10 @@
-"use client";
-
 import { BasicNavbar, PageRoot } from "@eduriam/ui-core";
 import { useElements, useStripe } from "@stripe/react-stripe-js";
 import { useTranslation } from "i18n/client";
 import { useSnackbar } from "notistack";
 
 import { useMemo, useState } from "react";
-
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 
 import Stack from "@mui/material/Stack";
 import { useTheme } from "@mui/material/styles";
@@ -15,7 +12,10 @@ import { useTheme } from "@mui/material/styles";
 import PageNavigation from "components/navigation/PageNavigation/PageNavigation";
 import { getPremiumBackgroundGradient } from "components/premium/premiumBackground";
 
-import { SubscriptionStatus, UserRole } from "infrastructure/api/generated/models";
+import {
+  SubscriptionStatus,
+  UserRole,
+} from "infrastructure/api/generated/models";
 import useAuth from "infrastructure/services/AuthProvider";
 import { SubscriptionsService } from "infrastructure/services/users/SubscriptionsService";
 
@@ -34,7 +34,7 @@ const FreeTrialPage: React.FC<IFreeTrialPage> = () => {
   const elements = useElements();
   const { t } = useTranslation("common");
   const theme = useTheme();
-  const router = useRouter();
+  const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
   const { mutateUser } = useAuth();
 
@@ -52,11 +52,11 @@ const FreeTrialPage: React.FC<IFreeTrialPage> = () => {
 
   const handleClose = () => {
     if (window.history.length > 1) {
-      router.back();
+      navigate(-1);
       return;
     }
 
-    router.push("/");
+    navigate("/");
   };
 
   const handleConfirmFreeTrial = async () => {
@@ -67,7 +67,8 @@ const FreeTrialPage: React.FC<IFreeTrialPage> = () => {
     setIsActivating(true);
 
     try {
-      const { type, clientSecret } = await SubscriptionsService.startFreeTrial();
+      const { type, clientSecret } =
+        await SubscriptionsService.startFreeTrial();
       if (clientSecret) {
         if (!stripe || !elements) {
           return;
@@ -159,7 +160,7 @@ const FreeTrialPage: React.FC<IFreeTrialPage> = () => {
         ) : null}
 
         {step === "activated" ? (
-          <FreeTrialActivatedStep onContinue={() => router.push("/")} />
+          <FreeTrialActivatedStep onContinue={() => navigate("/")} />
         ) : null}
       </Stack>
     </PageRoot>

@@ -1,7 +1,6 @@
-"use client";
-
 import { Drawer, Illustration, LargeButton } from "@eduriam/ui-core";
 import { buildShopAvatar } from "app/shop/utils/avatar";
+import { toIllustrationName } from "app/shop/utils/shopItem";
 import { useTranslation } from "i18n/client";
 
 import * as React from "react";
@@ -13,7 +12,6 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 
 import Avatar from "components/avatar/Avatar";
-import { toIllustrationName } from "app/shop/utils/shopItem";
 
 import {
   ShopImageKind,

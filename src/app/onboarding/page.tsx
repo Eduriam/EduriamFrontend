@@ -1,8 +1,7 @@
-"use client";
-
 import { PageRoot, ProgressNavbar } from "@eduriam/ui-core";
 import type { Id } from "domain/models/types/core";
 import theme from "styles/theme";
+import { getBrowserTimeZone } from "util/functions/timezones";
 
 import { useState } from "react";
 
@@ -10,15 +9,14 @@ import Box from "@mui/material/Box";
 import useMediaQuery from "@mui/material/useMediaQuery";
 
 import PageNavigation from "components/navigation/PageNavigation/PageNavigation";
-import { getBrowserTimeZone } from "util/functions/timezones";
 
 import type {
   ProductAreaOfInterest,
   ProductCodingExperience,
   ProductUserGoal,
 } from "infrastructure/api/generated/models";
-import { RecommendedProductsService } from "infrastructure/services/courses/RecommendedProductsService";
 import useAuth from "infrastructure/services/AuthProvider";
+import { RecommendedProductsService } from "infrastructure/services/courses/RecommendedProductsService";
 import { StudyProductService } from "infrastructure/services/courses/StudyProductService";
 import { UserProductsService } from "infrastructure/services/courses/UserProductsService";
 import { AccountSetupService } from "infrastructure/services/users/AccountSetupService";

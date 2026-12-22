@@ -1,11 +1,11 @@
-"use client";
-
 import { SnackbarProvider } from "notistack";
 
-import { ViewTransitions } from "next-view-transitions";
+import { Suspense } from "react";
+import { Outlet, ScrollRestoration } from "react-router-dom";
 
 import GoogleAdsense from "components/advertisement/GoogleAdsense/GoogleAdsense";
 import GoogleAnalytics from "components/atoms/GoogleAnalytics/GoogleAnalytics";
+import LoadingScreen from "components/loading/LoadingScreen/LoadingScreen";
 
 import { configureAxios } from "infrastructure/api/configureAxios";
 import { NoticeProvider } from "infrastructure/services/NoticeProvider";
@@ -19,38 +19,30 @@ import "../styles/globals.css";
 
 configureAxios();
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout() {
   return (
-    <html lang="cs">
-      <body>
-        <PwaServiceWorkerRegistration />
-        <ViewTransitions>
-          <SnackbarProvider
-            maxSnack={3}
-            anchorOrigin={{
-              vertical: "bottom",
-              horizontal: "right",
-            }}
-          >
-            <ErrorHandler>
-              <AuthProvider>
-                <ThemeModeProvider>
-                  <NoticeProvider>
-                    <GoogleAnalytics />
-                    <GoogleAdsense />
-                    <PushNotificationForegroundHandler />
-                    {children}
-                  </NoticeProvider>
-                </ThemeModeProvider>
-              </AuthProvider>
-            </ErrorHandler>
-          </SnackbarProvider>
-        </ViewTransitions>
-      </body>
-    </html>
+    <>
+      <PwaServiceWorkerRegistration />
+      <SnackbarProvider
+        maxSnack={3}
+        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+      >
+        <ErrorHandler>
+          <AuthProvider>
+            <ThemeModeProvider>
+              <NoticeProvider>
+                <GoogleAnalytics />
+                <GoogleAdsense />
+                <PushNotificationForegroundHandler />
+                <Suspense fallback={<LoadingScreen />}>
+                  <Outlet />
+                </Suspense>
+              </NoticeProvider>
+            </ThemeModeProvider>
+          </AuthProvider>
+        </ErrorHandler>
+      </SnackbarProvider>
+      <ScrollRestoration />
+    </>
   );
 }

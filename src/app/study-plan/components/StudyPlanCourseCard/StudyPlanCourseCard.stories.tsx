@@ -1,4 +1,4 @@
-import type { ComponentMeta, ComponentStory } from "@storybook/react";
+import type { Meta, StoryFn } from "@storybook/react";
 
 import StudyPlanCourseCard, {
   type IStudyPlanCourseCard,
@@ -11,9 +11,9 @@ export default {
     onPlayClick: { action: "play clicked" },
     onCourseClick: { action: "course area clicked" },
   },
-} as ComponentMeta<typeof StudyPlanCourseCard>;
+} as Meta<typeof StudyPlanCourseCard>;
 
-const Template: ComponentStory<typeof StudyPlanCourseCard> = (args) => (
+const Template: StoryFn<typeof StudyPlanCourseCard> = (args) => (
   <StudyPlanCourseCard {...args} />
 );
 
@@ -23,4 +23,3 @@ Base.args = {
   title: "JavaScript",
   logoVariant: "javascript",
 } as IStudyPlanCourseCard;
-

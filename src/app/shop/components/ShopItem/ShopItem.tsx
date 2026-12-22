@@ -1,7 +1,7 @@
-"use client";
-
 import { Card, Illustration } from "@eduriam/ui-core";
 import { buildShopAvatar } from "app/shop/utils/avatar";
+import { toIllustrationName } from "app/shop/utils/shopItem";
+import { useElementSize } from "util/hooks/useElementSize";
 
 import * as React from "react";
 
@@ -10,8 +10,6 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 
 import Avatar from "components/avatar/Avatar";
-import { toIllustrationName } from "app/shop/utils/shopItem";
-import { useElementSize } from "util/hooks/useElementSize";
 
 import {
   ShopImageKind,

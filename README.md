@@ -25,14 +25,14 @@ Kontrolu kódu pomocí ESLint lze provést příkazem `yarn lint`.
 
 ## Sestavení projektu
 
-Projekt lze následně sestavit pomocí příkazu `yarn build`.
+Projekt lze následně sestavit pomocí příkazu `yarn build`. Vite vytvoří statické soubory v adresáři `dist/`. Sestavenou aplikaci lze lokálně spustit příkazem `yarn start`.
 
 ## Spuštění E2E testů
 
-Spuštění e2e testů lze provést pomocí `yarn test:e2e`.
+Spuštění e2e testů lze provést pomocí `yarn test:e2e`. Při použití vlastního Mockoon serveru nastavte proměnnou `MOCKOON_ADMIN_API_TOKEN` podle jeho konfigurace.
 
 ## Spuštění projektu
 
 Před spuštěním projektu lokálně je třeba spustit v aplikaci Mockoon mock backendového API. Mock je uložen v souboru `mock/netlify/functions/datafile.json`.
 
-Projekt lze následně spustit lokálně pomocí `yarn dev`.
+Projekt lze následně spustit lokálně pomocí `yarn dev`. Vývojový server Vite běží ve výchozím nastavení na portu 3000. Proměnné prostředí pro klienta používají předponu `VITE_`. Při migraci lokálního souboru `.env` změňte předponu `NEXT_PUBLIC_` na `VITE_`.

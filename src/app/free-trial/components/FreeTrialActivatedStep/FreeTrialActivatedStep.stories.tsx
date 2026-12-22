@@ -1,13 +1,13 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import FreeTrialActivatedStep from "./FreeTrialActivatedStep";
 
 export default {
   title: "free-trial/FreeTrialActivatedStep",
   component: FreeTrialActivatedStep,
-} as ComponentMeta<typeof FreeTrialActivatedStep>;
+} as Meta<typeof FreeTrialActivatedStep>;
 
-const Template: ComponentStory<typeof FreeTrialActivatedStep> = (args) => (
+const Template: StoryFn<typeof FreeTrialActivatedStep> = (args) => (
   <FreeTrialActivatedStep {...args} />
 );
 

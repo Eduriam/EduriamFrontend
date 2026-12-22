@@ -1,4 +1,4 @@
-import type { ComponentMeta, ComponentStory } from "@storybook/react";
+import type { Meta, StoryFn } from "@storybook/react";
 
 import LeagueIcon, {
   type LeagueIconProps,
@@ -37,13 +37,11 @@ export default {
       },
     },
   },
-} as ComponentMeta<typeof LeagueIcon>;
+} as Meta<typeof LeagueIcon>;
 
-const Template: ComponentStory<typeof LeagueIcon> = (args) => (
-  <LeagueIcon {...args} />
-);
+const Template: StoryFn<typeof LeagueIcon> = (args) => <LeagueIcon {...args} />;
 
-export const Default: ComponentStory<typeof LeagueIcon> = Template.bind({});
+export const Default: StoryFn<typeof LeagueIcon> = Template.bind({});
 Default.args = {
   ...mockLeagueIconProps.base,
 } as LeagueIconProps;

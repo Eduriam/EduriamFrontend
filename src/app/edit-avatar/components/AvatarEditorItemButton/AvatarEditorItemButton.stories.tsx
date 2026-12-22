@@ -1,6 +1,6 @@
-import type { ComponentMeta, ComponentStory } from "@storybook/react";
-
+import type { Meta, StoryFn } from "@storybook/react";
 import { buildShopAvatar } from "app/shop/utils/avatar";
+
 import {
   AvatarHair,
   AvatarHairColor,
@@ -13,9 +13,9 @@ import AvatarEditorItemButton, {
 export default {
   title: "pages/edit-avatar/AvatarEditorItemButton",
   component: AvatarEditorItemButton,
-} as ComponentMeta<typeof AvatarEditorItemButton>;
+} as Meta<typeof AvatarEditorItemButton>;
 
-const Template: ComponentStory<typeof AvatarEditorItemButton> = (args) => (
+const Template: StoryFn<typeof AvatarEditorItemButton> = (args) => (
   <AvatarEditorItemButton {...args} />
 );
 

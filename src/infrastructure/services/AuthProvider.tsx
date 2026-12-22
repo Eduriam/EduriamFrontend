@@ -8,13 +8,12 @@ import {
   useMemo,
   useState,
 } from "react";
-
-import { usePathname, useRouter } from "next/navigation";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import {
   ApplicationProblemDetailsCode,
-  type GetUserModel,
   type ApplicationProblemDetailsCode as ApplicationProblemDetailsCodeType,
+  type GetUserModel,
 } from "infrastructure/api/generated/models";
 import {
   GOOGLE_AUTH_SERVICE_ERRORS,
@@ -67,9 +66,9 @@ export function AuthProvider({
   const { t } = useTranslation("snack");
   const [initialLoading, setInitialLoading] = useState<boolean>(true);
 
-  const pathname = usePathname();
+  const { pathname } = useLocation();
 
-  const router = useRouter();
+  const navigate = useNavigate();
 
   // If page changes
   useEffect(() => {
@@ -127,7 +126,7 @@ export function AuthProvider({
       .then((signedInUser) => {
         void setCurrentUser(signedInUser);
         void invalidateCurrentUser();
-        router.push("/");
+        navigate("/");
       })
       .catch((errorCode) => {
         handleError(errorCode);
@@ -145,7 +144,7 @@ export function AuthProvider({
       .then((signedUpUser) => {
         void setCurrentUser(signedUpUser);
         void invalidateCurrentUser();
-        router.push("/");
+        navigate("/");
       })
       .catch((errorCode) => {
         handleError(errorCode);
@@ -199,7 +198,7 @@ export function AuthProvider({
     AuthManager.signout();
     void clearCurrentUser();
     setIsActionLoading(false);
-    router.push("/signin");
+    navigate("/signin");
   }
 
   function handleError(error: string) {

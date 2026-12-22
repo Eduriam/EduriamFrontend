@@ -1,5 +1,3 @@
-"use client";
-
 import { ContentContainer, PageRoot } from "@eduriam/ui-core";
 import ShopItem from "app/shop/components/ShopItem/ShopItem";
 import ShopItemDetailsDrawer from "app/shop/components/ShopItemDetailsDrawer/ShopItemDetailsDrawer";
@@ -13,8 +11,7 @@ import { useTranslation } from "i18n/client";
 import useTransitionNavigationHandler from "util/hooks/useTransitionNavigationHandler";
 
 import { useEffect, useMemo, useState } from "react";
-
-import { useParams, useRouter } from "next/navigation";
+import { useNavigate, useParams } from "react-router-dom";
 
 import Typography from "@mui/material/Typography";
 
@@ -36,7 +33,7 @@ const ShopCategoryPage: React.FC = () => {
   const { t } = useTranslation("common");
   const { t: tError } = useTranslation("error-codes");
   const navigateWithTransition = useTransitionNavigationHandler();
-  const router = useRouter();
+  const navigate = useNavigate();
   const params = useParams();
   const { setError } = useErrorHandler();
   const { user, mutateUser } = useAuth();
@@ -56,9 +53,9 @@ const ShopCategoryPage: React.FC = () => {
 
   useEffect(() => {
     if (!category) {
-      router.replace("/shop");
+      navigate("/shop", { replace: true });
     }
-  }, [category, router]);
+  }, [category, navigate]);
 
   const categoryItems = useMemo(
     () =>

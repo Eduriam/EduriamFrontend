@@ -1,5 +1,3 @@
-"use client";
-
 import type { LargeRadioButtonOption } from "@eduriam/ui-core";
 import {
   ContentContainer,
@@ -8,11 +6,12 @@ import {
   LargeRadioButtonGroup,
 } from "@eduriam/ui-core";
 import { useTranslation } from "i18n/client";
-import type { ProductUserGoal } from "infrastructure/api/generated/models";
-import { ProductUserGoal as ProductUserGoalValues } from "infrastructure/api/generated/models";
 
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
+
+import type { ProductUserGoal } from "infrastructure/api/generated/models";
+import { ProductUserGoal as ProductUserGoalValues } from "infrastructure/api/generated/models";
 
 export interface IUserGoalStepProps {
   selectedId: ProductUserGoal | null;
@@ -65,10 +64,7 @@ const UserGoalStep: React.FC<IUserGoalStepProps> = ({
   return (
     <ContentContainer width="small" justifyContent="space-between">
       <Stack spacing={6} data-test="user-goal-section">
-        <Header
-          variant="section"
-          text={tForm("onboarding.userGoalTitle")}
-        />
+        <Header variant="section" text={tForm("onboarding.userGoalTitle")} />
         <Box sx={{ mt: 2 }}>
           <LargeRadioButtonGroup
             data-test="user-goal-radio-group"

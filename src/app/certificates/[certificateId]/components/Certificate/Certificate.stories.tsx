@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import Certificate, { type ICertificate } from "./Certificate";
 import { mockCertificateProps } from "./Certificate.mocks";
@@ -20,9 +20,9 @@ export default {
       description: "Certificate issuance date",
     },
   },
-} as ComponentMeta<typeof Certificate>;
+} as Meta<typeof Certificate>;
 
-const Template: ComponentStory<typeof Certificate> = (args) => (
+const Template: StoryFn<typeof Certificate> = (args) => (
   <Certificate {...args} />
 );
 

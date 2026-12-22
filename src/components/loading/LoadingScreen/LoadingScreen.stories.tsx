@@ -1,4 +1,4 @@
-import type { ComponentMeta, ComponentStory } from "@storybook/react";
+import type { Meta, StoryFn } from "@storybook/react";
 
 import LoadingScreen, { ILoadingScreen } from "./LoadingScreen";
 
@@ -15,11 +15,11 @@ export default {
       </div>
     ),
   ],
-} as ComponentMeta<typeof LoadingScreen>;
+} as Meta<typeof LoadingScreen>;
 
-const Template: ComponentStory<typeof LoadingScreen> = (
-  args: ILoadingScreen,
-) => <LoadingScreen {...args} />;
+const Template: StoryFn<typeof LoadingScreen> = (args: ILoadingScreen) => (
+  <LoadingScreen {...args} />
+);
 
 export const Default = Template.bind({});
 Default.args = {};

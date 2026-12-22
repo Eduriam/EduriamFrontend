@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import AchievementBadge, { IAchievementBadge } from "./AchievementBadge";
 import { mockAchievementBadgeProps } from "./AchievementBadge.mocks";
@@ -12,9 +12,9 @@ export default {
       options: ["medium", "large"],
     },
   },
-} as ComponentMeta<typeof AchievementBadge>;
+} as Meta<typeof AchievementBadge>;
 
-const Template: ComponentStory<typeof AchievementBadge> = (args) => (
+const Template: StoryFn<typeof AchievementBadge> = (args) => (
   <AchievementBadge {...args} />
 );
 

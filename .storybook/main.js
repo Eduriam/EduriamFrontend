@@ -1,8 +1,12 @@
 module.exports = {
-  stories: ["../**/*.stories.mdx", "../**/*.stories.@(js|jsx|ts|tsx)"],
+  stories: ["../src/**/*.stories.mdx", "../src/**/*.stories.@(js|jsx|ts|tsx)"],
 
   /** Expose public folder to storybook as static */
   staticDirs: ["../public"],
+  async viteFinal(config) {
+    // Storybook serves public assets through staticDirs.
+    return { ...config, publicDir: false };
+  },
 
   addons: [
     "@storybook/addon-links",
@@ -11,7 +15,7 @@ module.exports = {
   ],
 
   framework: {
-    name: "@storybook/nextjs",
+    name: "@storybook/react-vite",
     options: {},
   },
 

@@ -1,8 +1,5 @@
-"use client";
-
 import { useEffect, useRef } from "react";
-
-import { useRouter, useSearchParams } from "next/navigation";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import LoadingScreen from "components/loading/LoadingScreen/LoadingScreen";
 
@@ -21,8 +18,8 @@ const GOOGLE_AUTH_PAGE_BY_SOURCE: Record<GoogleAuthSource, string> = {
 };
 
 const LoginCallbackPage: React.FC = () => {
-  const router = useRouter();
-  const searchParams = useSearchParams();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { authorizeGoogleCode } = useAuth();
   const hasHandledCallbackRef = useRef(false);
 
@@ -41,24 +38,26 @@ const LoginCallbackPage: React.FC = () => {
     const finishCallback = async () => {
       if (error || !code) {
         sessionStorage.removeItem(GOOGLE_AUTH_SOURCE_STORAGE_KEY);
-        router.replace(sourcePath);
+        navigate(sourcePath, { replace: true });
         return;
       }
 
       try {
         const authorizedUser = await authorizeGoogleCode(code, source);
         sessionStorage.removeItem(GOOGLE_AUTH_SOURCE_STORAGE_KEY);
-        router.replace(
-          authorizedUser.accountInitialized ? "/" : "/onboarding",
-        );
+        navigate(authorizedUser.accountInitialized ? "/" : "/onboarding", {
+          replace: true,
+        });
       } catch (errorCode) {
         sessionStorage.removeItem(GOOGLE_AUTH_SOURCE_STORAGE_KEY);
-        router.replace(resolveGoogleErrorPath(errorCode, sourcePath));
+        navigate(resolveGoogleErrorPath(errorCode, sourcePath), {
+          replace: true,
+        });
       }
     };
 
     void finishCallback();
-  }, [authorizeGoogleCode, code, error, router]);
+  }, [authorizeGoogleCode, code, error, navigate]);
 
   return <LoadingScreen />;
 };

@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import { NoticeType } from "infrastructure/api/generated/models";
 
@@ -7,9 +7,9 @@ import FreeTrialNotice, { type FreeTrialNoticeProps } from "./FreeTrialNotice";
 export default {
   title: "notices/FreeTrialNotice",
   component: FreeTrialNotice,
-} as ComponentMeta<typeof FreeTrialNotice>;
+} as Meta<typeof FreeTrialNotice>;
 
-const Template: ComponentStory<typeof FreeTrialNotice> = (args) => (
+const Template: StoryFn<typeof FreeTrialNotice> = (args) => (
   <FreeTrialNotice {...args} />
 );
 
@@ -21,4 +21,3 @@ Base.args = {
     type: NoticeType.FreeTrial,
   },
 } as FreeTrialNoticeProps;
-

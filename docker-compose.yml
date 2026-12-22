@@ -4,6 +4,8 @@ services:
     entrypoint: ["mockoon-cli"]
     ports:
       - "3001:3001"
+    environment:
+      MOCKOON_ADMIN_API_TOKEN: ${MOCKOON_ADMIN_API_TOKEN:-eduriam-local-test}
     volumes:
       - "./mock/netlify/functions/datafile.json:/data/datafile.json:ro"
     command:
@@ -37,9 +39,8 @@ services:
       - "3000:3000"
     volumes:
       - .:/app
-      # Use it's own node_modules and .next directory
+      # Use its own node_modules directory
       - /app/node_modules
-      - /app/.next
     environment:
       - NODE_ENV=development
       - NPM_AUTH_TOKEN=${NPM_AUTH_TOKEN}
@@ -81,9 +82,8 @@ services:
         - NPM_AUTH_TOKEN=${NPM_AUTH_TOKEN}
     volumes:
       - .:/app
-      # Use it's own node_modules and .next directory
+      # Use its own node_modules directory
       - /app/node_modules
-      - /app/.next
     environment:
       - NODE_ENV=production
       - NPM_AUTH_TOKEN=${NPM_AUTH_TOKEN}
@@ -98,9 +98,8 @@ services:
         - NPM_AUTH_TOKEN=${NPM_AUTH_TOKEN}
     volumes:
       - .:/app
-      # Use it's own node_modules and .next directory
+      # Use its own node_modules directory
       - /app/node_modules
-      - /app/.next
     environment:
       - NODE_ENV=development
       - NPM_AUTH_TOKEN=${NPM_AUTH_TOKEN}

@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 
 import BottomNavigation from "@mui/material/BottomNavigation";
 import BottomNavigationAction from "@mui/material/BottomNavigationAction";
@@ -21,7 +20,7 @@ export const BOTTOM_NAV_BAR_HEIGHT = 56;
 const BottomNavigationBar: React.FC<IBottomNavigationBar> = ({ pathname }) => {
   const [value, setValue] = useState<number | false>(false);
   const { t } = useTranslation("common");
-  const router = useRouter();
+  const navigate = useNavigate();
   const { user } = useAuth();
 
   // Change selected tab if path changed
@@ -58,9 +57,9 @@ const BottomNavigationBar: React.FC<IBottomNavigationBar> = ({ pathname }) => {
           setValue(newValue);
 
           if (primaryNavigation[newValue].path === "/profile") {
-            router.push(`/users/${user?.id}`);
+            navigate(`/users/${user?.id}`);
           } else {
-            router.push(primaryNavigation[newValue].path);
+            navigate(primaryNavigation[newValue].path);
           }
         }}
         sx={{

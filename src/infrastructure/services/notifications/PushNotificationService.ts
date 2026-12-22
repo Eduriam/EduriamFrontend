@@ -87,13 +87,13 @@ function isSecureNotificationContext(): boolean {
 
 function getFirebaseConfig() {
   const config = {
-    apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-    authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-    projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-    storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-    messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-    appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-    measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
+    apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+    authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+    projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+    storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+    messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+    appId: import.meta.env.VITE_FIREBASE_APP_ID,
+    measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
   };
 
   if (
@@ -145,7 +145,7 @@ async function getFirebaseToken(): Promise<string | null> {
   }
 
   const firebaseConfig = getFirebaseConfig();
-  const vapidKey = process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY;
+  const vapidKey = import.meta.env.VITE_FIREBASE_VAPID_KEY;
 
   if (!firebaseConfig || !vapidKey) {
     return null;
@@ -154,8 +154,7 @@ async function getFirebaseToken(): Promise<string | null> {
   const [{ getApp, getApps, initializeApp }, messagingModule] =
     await Promise.all([import("firebase/app"), import("firebase/messaging")]);
 
-  const app =
-    getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+  const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
   const isSupported = await messagingModule.isSupported();
 
   if (!isSupported) {
@@ -176,10 +175,7 @@ function getNotificationTargetUrl(payload: ForegroundMessagePayload): string {
 }
 
 function showForegroundNotification(payload: ForegroundMessagePayload): void {
-  const title =
-    payload.notification?.title ||
-    payload.data?.title ||
-    "Eduriam";
+  const title = payload.notification?.title || payload.data?.title || "Eduriam";
   const body = payload.notification?.body || payload.data?.body;
   const targetUrl = getNotificationTargetUrl(payload);
   const onClick = () => {
@@ -307,8 +303,7 @@ const PushNotificationService = {
       return () => undefined;
     }
 
-    const app =
-      getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+    const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
     const messaging = messagingModule.getMessaging(app);
 
     return messagingModule.onMessage(messaging, showForegroundNotification);

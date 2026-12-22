@@ -1,5 +1,3 @@
-"use client";
-
 import type { LargeRadioButtonOption } from "@eduriam/ui-core";
 import {
   ContentContainer,
@@ -8,11 +6,12 @@ import {
   LargeRadioButtonGroup,
 } from "@eduriam/ui-core";
 import { useTranslation } from "i18n/client";
-import type { ProductCodingExperience } from "infrastructure/api/generated/models";
-import { ProductCodingExperience as ProductCodingExperienceValues } from "infrastructure/api/generated/models";
 
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
+
+import type { ProductCodingExperience } from "infrastructure/api/generated/models";
+import { ProductCodingExperience as ProductCodingExperienceValues } from "infrastructure/api/generated/models";
 
 export interface ICodingExperienceStepProps {
   selectedId: ProductCodingExperience | null;

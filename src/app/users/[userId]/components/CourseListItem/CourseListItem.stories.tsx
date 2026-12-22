@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import CourseListItem, { ICourseListItem } from "./CourseListItem";
 import { mockCourseListItemProps } from "./CourseListItem.mocks";
@@ -7,9 +7,9 @@ export default {
   title: "pages/users/[userId]/CourseListItem",
   component: CourseListItem,
   argTypes: {},
-} as ComponentMeta<typeof CourseListItem>;
+} as Meta<typeof CourseListItem>;
 
-const Template: ComponentStory<typeof CourseListItem> = (args) => (
+const Template: StoryFn<typeof CourseListItem> = (args) => (
   <CourseListItem {...args} />
 );
 

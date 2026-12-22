@@ -62,8 +62,12 @@ function getRefreshTokenRequest(): Promise<string | null> {
   return refreshTokenRequest;
 }
 
-async function refreshTokenAndRetryRequest(error: AxiosError): Promise<unknown> {
-  const originalRequest = error.config as RetriableAxiosRequestConfig | undefined;
+async function refreshTokenAndRetryRequest(
+  error: AxiosError,
+): Promise<unknown> {
+  const originalRequest = error.config as
+    | RetriableAxiosRequestConfig
+    | undefined;
 
   if (
     error.response?.status !== 401 ||
@@ -94,7 +98,7 @@ export function configureAxios(): void {
     return;
   }
 
-  axios.defaults.baseURL = normalizeBaseUrl(process.env.NEXT_PUBLIC_API_URL);
+  axios.defaults.baseURL = normalizeBaseUrl(import.meta.env.VITE_API_URL);
   axios.interceptors.request.use(normalizeApiRequestPath);
   axios.interceptors.response.use(
     (response) => response,

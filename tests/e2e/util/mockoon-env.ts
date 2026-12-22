@@ -2,6 +2,7 @@ import * as http from "http";
 import * as https from "https";
 
 const DEFAULT_ADMIN_BASE_URL = "http://localhost:3001";
+const DEFAULT_ADMIN_TOKEN = "eduriam-local-test";
 const MOCKOON_DEFAULT_GLOBAL_VARS: Record<string, string> = {
   MOCKOON_COURSE_ENROLLED: "false",
   MOCKOON_PREMIUM_COURSE: "false",
@@ -50,6 +51,7 @@ function requestJson(
     port: url.port || (isHttps ? 443 : 80),
     path: url.pathname + url.search,
     headers: {
+      Authorization: `Bearer ${process.env.MOCKOON_ADMIN_API_TOKEN || DEFAULT_ADMIN_TOKEN}`,
       "Content-Type": "application/json",
       "Content-Length": Buffer.byteLength(payload),
     },
@@ -244,10 +246,7 @@ export async function setCurrentUserStreak(streak: number): Promise<void> {
 }
 
 export async function setCurrentUserBalance(balance: number): Promise<void> {
-  await setMockoonGlobalVar(
-    "MOCKOON_CURRENT_USER_BALANCE",
-    balance.toString(),
-  );
+  await setMockoonGlobalVar("MOCKOON_CURRENT_USER_BALANCE", balance.toString());
 }
 
 export async function setCurrentUserRole(role: number): Promise<void> {

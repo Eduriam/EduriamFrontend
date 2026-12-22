@@ -1,5 +1,3 @@
-"use client";
-
 import {
   ContentContainer,
   Header,
@@ -37,7 +35,9 @@ const QuizFinishedStep: React.FC<IQuizFinishedStepProps> = ({
             variant="section"
             text={tForm("recommendationQuiz.quizFinishedTitle")}
           />
-          <Paragraph text={tForm("recommendationQuiz.quizFinishedDescription")} />
+          <Paragraph
+            text={tForm("recommendationQuiz.quizFinishedDescription")}
+          />
         </Stack>
       </Box>
       <LargeButton

@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import { NoticeType } from "infrastructure/api/generated/models";
 
@@ -9,9 +9,9 @@ import StreakMilestoneNotice, {
 export default {
   title: "notices/StreakMilestoneNotice",
   component: StreakMilestoneNotice,
-} as ComponentMeta<typeof StreakMilestoneNotice>;
+} as Meta<typeof StreakMilestoneNotice>;
 
-const Template: ComponentStory<typeof StreakMilestoneNotice> = (args) => (
+const Template: StoryFn<typeof StreakMilestoneNotice> = (args) => (
   <StreakMilestoneNotice {...args} />
 );
 
@@ -24,4 +24,3 @@ Base.args = {
     streakDays: 100,
   },
 } as StreakMilestoneNoticeProps;
-

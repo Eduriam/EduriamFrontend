@@ -1,12 +1,9 @@
-"use client";
-
 import { ContentContainer, PageRoot } from "@eduriam/ui-core";
 import { useTranslation } from "i18n/client";
 import { parseRequiredId } from "util/functions/api";
 
 import { useEffect, useState } from "react";
-
-import { useRouter } from "next/navigation";
+import { useNavigate, useParams } from "react-router-dom";
 
 import Box from "@mui/material/Box";
 
@@ -25,16 +22,9 @@ import {
   toAchievementTitleKey,
 } from "../util/achievementUtils";
 
-export interface IUsersAchievementsPage {
-  params: {
-    userId: string;
-  };
-}
-
-const UsersAchievementsPage: React.FC<IUsersAchievementsPage> = ({
-  params,
-}) => {
-  const router = useRouter();
+const UsersAchievementsPage: React.FC = () => {
+  const params = useParams();
+  const navigate = useNavigate();
   const userId = parseRequiredId(params.userId);
   const safeUserId = userId ?? 0;
   const { userProfile } = UsersService.useUser(safeUserId);
@@ -48,9 +38,9 @@ const UsersAchievementsPage: React.FC<IUsersAchievementsPage> = ({
 
   useEffect(() => {
     if (userId === null) {
-      router.replace("/");
+      navigate("/", { replace: true });
     }
-  }, [router, userId]);
+  }, [navigate, userId]);
 
   return (
     <PageRoot>

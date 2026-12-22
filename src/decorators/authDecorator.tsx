@@ -1,4 +1,4 @@
-import { Story } from "@storybook/react";
+import type { Decorator } from "@storybook/react";
 
 import {
   AvatarAccessories,
@@ -22,7 +22,7 @@ import {
   AuthContextType,
 } from "../infrastructure/services/AuthProvider";
 
-export default function AuthDecorator(Story: Story) {
+const AuthDecorator: Decorator = (Story) => {
   const mock: AuthContextType = {
     loading: false,
     user: {
@@ -88,4 +88,6 @@ export default function AuthDecorator(Story: Story) {
       </AuthContext.Provider>
     </div>
   );
-}
+};
+
+export default AuthDecorator;

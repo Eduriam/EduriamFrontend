@@ -1,8 +1,6 @@
-"use client";
-
 import { Language } from "domain/models/types/languages";
 import i18next from "i18next";
-import resourcesToBackend from "i18next-resources-to-backend";
+import HttpBackend from "i18next-http-backend";
 
 import {
   UseTranslationOptions,
@@ -14,13 +12,11 @@ import { getOptions } from "./settings";
 
 i18next
   .use(initReactI18next)
-  .use(
-    resourcesToBackend(
-      (language: string, namespace: string) =>
-        import(`../../public/locales/${language}/${namespace}.json`),
-    ),
-  )
-  .init(getOptions());
+  .use(HttpBackend)
+  .init({
+    ...getOptions(),
+    backend: { loadPath: "/locales/{{lng}}/{{ns}}.json" },
+  });
 
 export function useTranslation(
   ns: string,

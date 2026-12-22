@@ -1,11 +1,11 @@
-import { Story } from "@storybook/react";
+import type { Decorator } from "@storybook/react";
 
 import {
   NoticeContext,
   NoticeContextType,
 } from "../infrastructure/services/NoticeProvider";
 
-export default function NoticeDecorator(Story: Story) {
+const NoticeDecorator: Decorator = (Story) => {
   const mock: NoticeContextType = {
     fetchNotices: async () => [],
     markNoticeAsRead: async () => console.log("markNoticeAsRead"),
@@ -19,4 +19,6 @@ export default function NoticeDecorator(Story: Story) {
       </NoticeContext.Provider>
     </div>
   );
-}
+};
+
+export default NoticeDecorator;

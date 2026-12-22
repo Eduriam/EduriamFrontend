@@ -4,8 +4,7 @@ import useTransitionNavigationHandler from "util/hooks/useTransitionNavigationHa
 
 import type { MouseEvent } from "react";
 import { Controller, useForm } from "react-hook-form";
-
-import { useSearchParams } from "next/navigation";
+import { useSearchParams } from "react-router-dom";
 
 import Box from "@mui/material/Box";
 import FormHelperText from "@mui/material/FormHelperText";
@@ -42,7 +41,7 @@ const SigninForm: React.FC<ISigninForm> = ({ onForgotPasswordClick }) => {
   const { signin, loading, errors: authErrors, startGoogleAuth } = useAuth();
   const { t } = useTranslation("form");
   const navigateWithTransition = useTransitionNavigationHandler();
-  const searchParams = useSearchParams();
+  const [searchParams] = useSearchParams();
   const googleError = searchParams?.get(GOOGLE_AUTH_ERROR_QUERY_PARAM);
   const showGoogleAccountNotFound =
     googleError === GOOGLE_AUTH_ERRORS.accountNotFound;

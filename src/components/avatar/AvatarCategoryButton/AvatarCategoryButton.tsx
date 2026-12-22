@@ -1,5 +1,3 @@
-"use client";
-
 import { Card } from "@eduriam/ui-core";
 import { useElementSize } from "util/hooks/useElementSize";
 

@@ -1,4 +1,4 @@
-import type { ComponentMeta, ComponentStory } from "@storybook/react";
+import type { Meta, StoryFn } from "@storybook/react";
 
 import ValuePropositionListItem, {
   type IValuePropositionListItemProps,
@@ -9,9 +9,9 @@ export default {
   title: "onboarding/ValuePropositionListItem",
   component: ValuePropositionListItem,
   argTypes: {},
-} as ComponentMeta<typeof ValuePropositionListItem>;
+} as Meta<typeof ValuePropositionListItem>;
 
-const Template: ComponentStory<typeof ValuePropositionListItem> = (args) => (
+const Template: StoryFn<typeof ValuePropositionListItem> = (args) => (
   <ValuePropositionListItem {...args} />
 );
 

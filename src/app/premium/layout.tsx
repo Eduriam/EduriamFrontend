@@ -1,13 +1,13 @@
-"use client";
+import { Outlet } from "react-router-dom";
 
 import ProtectedRoute from "components/layouts/authentication/ProtectedRoute/ProtectedRoute";
 
-export interface IPremiumLayout {
-  children: React.ReactNode;
-}
-
-const PremiumLayout: React.FC<IPremiumLayout> = ({ children }) => {
-  return <ProtectedRoute>{children}</ProtectedRoute>;
+const PremiumLayout: React.FC = () => {
+  return (
+    <ProtectedRoute>
+      <Outlet />
+    </ProtectedRoute>
+  );
 };
 
 export default PremiumLayout;

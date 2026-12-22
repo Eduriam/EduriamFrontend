@@ -1,8 +1,5 @@
-"use client";
-
 import ArrowDropDownRoundedIcon from "@mui/icons-material/ArrowDropDownRounded";
 import ArrowDropUpRoundedIcon from "@mui/icons-material/ArrowDropUpRounded";
-
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 

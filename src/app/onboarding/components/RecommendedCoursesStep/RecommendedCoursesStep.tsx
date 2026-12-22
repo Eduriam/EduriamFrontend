@@ -1,5 +1,3 @@
-"use client";
-
 import { ContentContainer, Header, LargeButton } from "@eduriam/ui-core";
 import type { Id } from "domain/models/types/core";
 import { useTranslation } from "i18n/client";

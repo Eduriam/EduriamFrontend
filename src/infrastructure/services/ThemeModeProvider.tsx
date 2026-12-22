@@ -1,5 +1,3 @@
-"use client";
-
 import { getAppTheme } from "styles/theme";
 
 import {
@@ -59,7 +57,9 @@ const ThemeModeProvider: React.FC<PropsWithChildren> = ({ children }) => {
   }, []);
 
   useEffect(() => {
-    const storedThemeMode = Number(localStorage.getItem(THEME_MODE_STORAGE_KEY));
+    const storedThemeMode = Number(
+      localStorage.getItem(THEME_MODE_STORAGE_KEY),
+    );
     if (
       storedThemeMode === ThemeModeValues.System ||
       storedThemeMode === ThemeModeValues.Light ||

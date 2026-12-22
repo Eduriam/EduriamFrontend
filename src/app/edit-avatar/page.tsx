@@ -1,5 +1,3 @@
-"use client";
-
 import {
   BasicNavbar,
   ContentContainer,
@@ -11,8 +9,7 @@ import { useTranslation } from "i18n/client";
 import useTransitionNavigationHandler from "util/hooks/useTransitionNavigationHandler";
 
 import { useEffect, useMemo, useState } from "react";
-
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 
 import Stack from "@mui/material/Stack";
 
@@ -39,7 +36,7 @@ export interface IEditAvatarPage {}
 
 const EditAvatarPage: React.FC<IEditAvatarPage> = () => {
   const { t } = useTranslation("common");
-  const router = useRouter();
+  const navigate = useNavigate();
   const navigateWithTransition = useTransitionNavigationHandler();
   const { user } = useAuth();
 
@@ -78,7 +75,7 @@ const EditAvatarPage: React.FC<IEditAvatarPage> = () => {
     serializeAvatar(baseAvatar) !== serializeAvatar(draftAvatar);
 
   const navigateBack = () => {
-    router.back();
+    navigate(-1);
   };
 
   const handleLeave = () => {

@@ -1,5 +1,3 @@
-"use client";
-
 import { Card } from "@eduriam/ui-core";
 import { useTranslation } from "i18n/client";
 
@@ -19,7 +17,8 @@ export interface ILeagueCard {
 
 const LeagueCard: React.FC<ILeagueCard> = ({ league }) => {
   const { t } = useTranslation("common");
-  const safeLeague: LeagueIconVariant = toRankedLeagueVariant(league) ?? "empty";
+  const safeLeague: LeagueIconVariant =
+    toRankedLeagueVariant(league) ?? "empty";
 
   return (
     <Card paddingX="medium" paddingY="small">

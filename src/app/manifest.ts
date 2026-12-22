@@ -1,6 +1,4 @@
-import type { MetadataRoute } from "next";
-
-import pwaMessages from "../../public/locales/cs/pwa.json";
+import { readFileSync } from "node:fs";
 
 interface PwaMessages {
   description: string;
@@ -8,9 +6,13 @@ interface PwaMessages {
   shortName: string;
 }
 
-const { description, name, shortName } = pwaMessages as PwaMessages;
-
-export default function manifest(): MetadataRoute.Manifest {
+export default function manifest() {
+  const { description, name, shortName } = JSON.parse(
+    readFileSync(
+      new URL("../../public/locales/cs/pwa.json", import.meta.url),
+      "utf8",
+    ),
+  ) as PwaMessages;
   return {
     id: "/",
     lang: "cs",

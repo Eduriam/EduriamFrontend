@@ -1,5 +1,3 @@
-"use client";
-
 import { PageRoot, ProgressNavbar } from "@eduriam/ui-core";
 import AreaOfInterestStep from "app/courses/recommended/quiz/components/AreaOfInterestStep";
 import CodingExperienceStep from "app/courses/recommended/quiz/components/CodingExperienceStep";

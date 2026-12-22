@@ -1,6 +1,5 @@
 import { ReactNode, useEffect } from "react";
-
-import { usePathname, useRouter } from "next/navigation";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import LoadingScreen from "components/loading/LoadingScreen/LoadingScreen";
 
@@ -12,8 +11,8 @@ export interface IProtectedRoute {
 
 const ProtectedRoute: React.FC<IProtectedRoute> = ({ children }) => {
   const { user, loading } = useAuth();
-  const router = useRouter();
-  const pathname = usePathname();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   useEffect(() => {
     if (
@@ -22,15 +21,15 @@ const ProtectedRoute: React.FC<IProtectedRoute> = ({ children }) => {
       user?.accountInitialized !== true &&
       pathname !== "/onboarding"
     ) {
-      router.push("/onboarding");
+      navigate("/onboarding");
     }
-  }, [loading, user, pathname, router]);
+  }, [loading, user, pathname, navigate]);
 
   useEffect(() => {
     if (!loading && !user) {
-      router.push("/welcome");
+      navigate("/welcome");
     }
-  }, [loading, user, router]);
+  }, [loading, user, navigate]);
 
   return (
     <>

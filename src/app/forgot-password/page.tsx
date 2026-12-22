@@ -1,5 +1,3 @@
-"use client";
-
 import { Header, PageRoot } from "@eduriam/ui-core";
 import { useTranslation } from "i18n/client";
 
@@ -22,9 +20,7 @@ const ForgotPasswordPage: React.FC<IForgotPasswordPage> = () => {
   return (
     <PageRoot>
       <PageNavigation
-        topNavigation={
-          <BackNavbar withTransition route="/signin" />
-        }
+        topNavigation={<BackNavbar withTransition route="/signin" />}
         mainNavigation="hidden"
       />
       <Container

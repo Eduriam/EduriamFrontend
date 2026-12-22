@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import { NoticeType } from "infrastructure/api/generated/models";
 
@@ -9,9 +9,9 @@ import StreakSavedNotice, {
 export default {
   title: "notices/StreakSavedNotice",
   component: StreakSavedNotice,
-} as ComponentMeta<typeof StreakSavedNotice>;
+} as Meta<typeof StreakSavedNotice>;
 
-const Template: ComponentStory<typeof StreakSavedNotice> = (args) => (
+const Template: StoryFn<typeof StreakSavedNotice> = (args) => (
   <StreakSavedNotice {...args} />
 );
 
@@ -25,4 +25,3 @@ Base.args = {
     freezesLeft: 1,
   },
 } as StreakSavedNoticeProps;
-

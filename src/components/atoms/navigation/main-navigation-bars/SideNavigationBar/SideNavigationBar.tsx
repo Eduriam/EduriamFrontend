@@ -1,8 +1,7 @@
 import { Icon, Illustration } from "@eduriam/ui-core";
 
 import { type ReactNode, useState } from "react";
-
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 
 import Box from "@mui/material/Box";
 import Divider from "@mui/material/Divider";
@@ -67,7 +66,7 @@ const isActivePath = (itemPath: string, pathname: string): boolean => {
 const SideNavigationBar: React.FC<ISideNavigationBar> = ({ pathname }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const { t } = useTranslation("common");
-  const router = useRouter();
+  const navigate = useNavigate();
   const { user } = useAuth();
 
   const normalizedPathname = /^\/users\/[^/]+$/.test(pathname)
@@ -83,13 +82,13 @@ const SideNavigationBar: React.FC<ISideNavigationBar> = ({ pathname }) => {
   const handleNavigation = (itemPath: string) => {
     if (itemPath === "/profile") {
       if (user?.id) {
-        router.push(`/users/${user.id}`);
+        navigate(`/users/${user.id}`);
       }
 
       return;
     }
 
-    router.push(itemPath);
+    navigate(itemPath);
   };
 
   const getLabel = (labelKey: string) => {
@@ -203,7 +202,7 @@ const SideNavigationBar: React.FC<ISideNavigationBar> = ({ pathname }) => {
             component="button"
             type="button"
             aria-label={getLabel("navigation.home")}
-            onClick={() => router.push("/")}
+            onClick={() => navigate("/")}
             sx={(theme) => ({
               height: 56,
               width: "100%",

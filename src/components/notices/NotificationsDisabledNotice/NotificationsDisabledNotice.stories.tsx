@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import NotificationsDisabledNotice, {
   NOTIFICATIONS_DISABLED_NOTICE_TYPE,
@@ -8,9 +8,9 @@ import NotificationsDisabledNotice, {
 export default {
   title: "notices/NotificationsDisabledNotice",
   component: NotificationsDisabledNotice,
-} as ComponentMeta<typeof NotificationsDisabledNotice>;
+} as Meta<typeof NotificationsDisabledNotice>;
 
-const Template: ComponentStory<typeof NotificationsDisabledNotice> = (args) => (
+const Template: StoryFn<typeof NotificationsDisabledNotice> = (args) => (
   <NotificationsDisabledNotice {...args} />
 );
 
@@ -23,4 +23,3 @@ Base.args = {
     notificationsDisabled: true,
   },
 } as NotificationsDisabledNoticeProps;
-

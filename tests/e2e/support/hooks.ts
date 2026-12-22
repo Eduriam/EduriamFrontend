@@ -1,15 +1,19 @@
 import { After, Before } from "@cucumber/cucumber";
 
-import { seedAuthenticatedSession } from "./auth-storage";
 import {
-  setCurrentUserAccountInitialized,
   resetMockoonGlobalVarsToDefaults,
+  setCurrentUserAccountInitialized,
 } from "../util/mockoon-env";
+import { seedAuthenticatedSession } from "./auth-storage";
+import { mockExplanationAudio } from "./mock-media";
 import { CustomWorld } from "./world";
 
 Before(async function (this: CustomWorld) {
   await resetMockoonGlobalVarsToDefaults();
   await this.initBrowser();
+  if (this.context) {
+    await mockExplanationAudio(this.context);
+  }
 
   const dismissNotificationNoticeForBaselineTests = () => {
     window.localStorage.setItem(
@@ -149,4 +153,3 @@ After(async function (this: CustomWorld) {
     await this.closeBrowser();
   }
 });
-

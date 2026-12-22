@@ -1,8 +1,8 @@
-"use client";
-
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import theme from "styles/theme";
+
+import { Outlet } from "react-router-dom";
 
 import ProtectedRoute from "components/layouts/authentication/ProtectedRoute/ProtectedRoute";
 
@@ -10,11 +10,7 @@ import { PLAN_PRICING_OPTIONS, STRIPE_PUBLIC_KEY } from "./config";
 
 const stripePromise = loadStripe(STRIPE_PUBLIC_KEY);
 
-export interface ILayout {
-  children: React.ReactNode;
-}
-
-const Layout: React.FC<ILayout> = ({ children }) => {
+const Layout: React.FC = () => {
   const options = {
     ...PLAN_PRICING_OPTIONS,
     appearance: {
@@ -29,7 +25,7 @@ const Layout: React.FC<ILayout> = ({ children }) => {
   return (
     <ProtectedRoute>
       <Elements stripe={stripePromise} options={options}>
-        {children}
+        <Outlet />
       </Elements>
     </ProtectedRoute>
   );

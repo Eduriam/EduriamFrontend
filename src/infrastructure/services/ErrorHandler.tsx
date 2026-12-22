@@ -9,8 +9,7 @@ import {
   useMemo,
   useState,
 } from "react";
-
-import { usePathname } from "next/navigation";
+import { useLocation } from "react-router-dom";
 
 import { useTranslation } from "../../i18n/client";
 
@@ -28,7 +27,7 @@ export function ErrorHandler({
   const [errorMessages, setErrorMessage] = useState<string[]>([]);
   const { enqueueSnackbar } = useSnackbar();
   const { t } = useTranslation("snack");
-  const pathname = usePathname();
+  const { pathname } = useLocation();
 
   const setError = useCallback(
     (message?: string) => {

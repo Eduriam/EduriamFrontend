@@ -1,10 +1,7 @@
-"use client";
-
 import theme from "styles/theme";
 
 import { ReactNode } from "react";
-
-import { usePathname } from "next/navigation";
+import { useLocation } from "react-router-dom";
 
 import GlobalStyles from "@mui/material/GlobalStyles";
 import useMediaQuery from "@mui/material/useMediaQuery";
@@ -23,7 +20,7 @@ const PageNavigation: React.FC<IPageNavigation> = ({
   topNavigation = "hidden",
   mainNavigation = "show",
 }) => {
-  const pathname = usePathname();
+  const { pathname } = useLocation();
   const desktop = useMediaQuery(theme.breakpoints.up("md"));
   const hasPathname = Boolean(pathname);
   const shouldShowSideNavigation =

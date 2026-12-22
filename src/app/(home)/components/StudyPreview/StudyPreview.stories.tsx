@@ -1,4 +1,4 @@
-import type { ComponentMeta, ComponentStory } from "@storybook/react";
+import type { Meta, StoryFn } from "@storybook/react";
 
 import StudyPreview, { type IStudyPreviewProps } from "./StudyPreview";
 import { mockStudyPreviewProps } from "./StudyPreview.mocks";
@@ -7,9 +7,9 @@ export default {
   title: "home/StudyPreview",
   component: StudyPreview,
   argTypes: {},
-} as ComponentMeta<typeof StudyPreview>;
+} as Meta<typeof StudyPreview>;
 
-const Template: ComponentStory<typeof StudyPreview> = (args) => (
+const Template: StoryFn<typeof StudyPreview> = (args) => (
   <StudyPreview {...args} />
 );
 

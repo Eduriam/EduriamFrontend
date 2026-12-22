@@ -1,5 +1,3 @@
-"use client";
-
 import { ContentContainer, LargeButton, PageRoot } from "@eduriam/ui-core";
 import { PREMIUM_MESSAGES, getPremiumRoute } from "app/premium/premiumMessages";
 import { Id } from "domain/models/types/core";
@@ -8,8 +6,7 @@ import { parseId } from "util/functions/api";
 import useTransitionNavigationHandler from "util/hooks/useTransitionNavigationHandler";
 
 import { useEffect, useState } from "react";
-
-import { useRouter, useSearchParams } from "next/navigation";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
@@ -33,8 +30,8 @@ const REVIEW_NOTICE_TYPES = [
 
 const ReviewPage: React.FC<IReviewPage> = () => {
   const { t } = useTranslation("common");
-  const searchParams = useSearchParams();
-  const router = useRouter();
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const navigateWithTransition = useTransitionNavigationHandler();
   const { user } = useAuth();
   const queryCourseIdRaw = searchParams.get("courseId");
@@ -44,8 +41,9 @@ const ReviewPage: React.FC<IReviewPage> = () => {
   );
   const hasNoEnergy = (user?.energy ?? 0) <= 0;
   const isPremiumUser = user?.role === UserRole.PremiumUser;
-  const shouldRedirectToPremiumBecauseNoEnergy =
-    Boolean(user && !isPremiumUser && hasNoEnergy);
+  const shouldRedirectToPremiumBecauseNoEnergy = Boolean(
+    user && !isPremiumUser && hasNoEnergy,
+  );
 
   useEffect(() => {
     const queryCourseId = parseId(searchParams.get("courseId"));
@@ -54,11 +52,12 @@ const ReviewPage: React.FC<IReviewPage> = () => {
 
   useEffect(() => {
     if (selectedCourseId && shouldRedirectToPremiumBecauseNoEnergy) {
-      router.replace(getPremiumRoute(PREMIUM_MESSAGES.noEnergyLeft), {
-        scroll: false,
+      navigate(getPremiumRoute(PREMIUM_MESSAGES.noEnergyLeft), {
+        replace: true,
+        preventScrollReset: true,
       });
     }
-  }, [router, selectedCourseId, shouldRedirectToPremiumBecauseNoEnergy]);
+  }, [navigate, selectedCourseId, shouldRedirectToPremiumBecauseNoEnergy]);
 
   const { studyPlan, isLoading: isStudyPlanLoading } =
     StudyPlanService.useStudyPlan();
@@ -68,7 +67,7 @@ const ReviewPage: React.FC<IReviewPage> = () => {
 
   useEffect(() => {
     if (queryCourseIdRaw && queryCourseId === undefined) {
-      router.replace("/", { scroll: false });
+      navigate("/", { replace: true, preventScrollReset: true });
       return;
     }
 
@@ -77,13 +76,13 @@ const ReviewPage: React.FC<IReviewPage> = () => {
     }
 
     if (!upcomingReviewCourse && !queryCourseId) {
-      router.replace("/", { scroll: false });
+      navigate("/", { replace: true, preventScrollReset: true });
     }
   }, [
     isStudyPlanLoading,
     queryCourseId,
     queryCourseIdRaw,
-    router,
+    navigate,
     upcomingReviewCourse,
   ]);
 
@@ -98,15 +97,17 @@ const ReviewPage: React.FC<IReviewPage> = () => {
     }
 
     if (shouldRedirectToPremiumBecauseNoEnergy) {
-      router.replace(getPremiumRoute(PREMIUM_MESSAGES.noEnergyLeft), {
-        scroll: false,
+      navigate(getPremiumRoute(PREMIUM_MESSAGES.noEnergyLeft), {
+        replace: true,
+        preventScrollReset: true,
       });
       return;
     }
 
     setSelectedCourseId(upcomingReviewCourseId);
-    router.replace(`/review?courseId=${upcomingReviewCourseId}`, {
-      scroll: false,
+    navigate(`/review?courseId=${upcomingReviewCourseId}`, {
+      replace: true,
+      preventScrollReset: true,
     });
   };
 

@@ -1,5 +1,3 @@
-"use client";
-
 import { Card, ProgressBar } from "@eduriam/ui-core";
 
 import { Box, Stack } from "@mui/material";

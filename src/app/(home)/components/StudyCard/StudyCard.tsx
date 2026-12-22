@@ -1,5 +1,3 @@
-"use client";
-
 import { LargeButton } from "@eduriam/ui-core";
 
 import Stack from "@mui/material/Stack";

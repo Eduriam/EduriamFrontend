@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import {
   AvatarHair,
@@ -28,11 +28,9 @@ const baseItem = {
 export default {
   title: "shop/ShopItem",
   component: ShopItem,
-} as ComponentMeta<typeof ShopItem>;
+} as Meta<typeof ShopItem>;
 
-const Template: ComponentStory<typeof ShopItem> = (args) => (
-  <ShopItem {...args} />
-);
+const Template: StoryFn<typeof ShopItem> = (args) => <ShopItem {...args} />;
 
 export const Default = Template.bind({});
 Default.args = {

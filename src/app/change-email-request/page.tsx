@@ -1,11 +1,8 @@
-"use client";
-
 import { useTranslation } from "i18n/client";
 import theme from "styles/theme";
 
 import { useState } from "react";
-
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 
 import {
   Box,
@@ -24,7 +21,7 @@ const ChangeEmailRequestPage: React.FC<IChangeEmailRequestPage> = () => {
   const [emailSent, setEmailSent] = useState(false);
   const desktop = useMediaQuery(theme.breakpoints.up("md"));
   const { t } = useTranslation("form");
-  const router = useRouter();
+  const navigate = useNavigate();
 
   return (
     <Container maxWidth="xs" sx={{ pt: 3 }}>
@@ -53,7 +50,7 @@ const ChangeEmailRequestPage: React.FC<IChangeEmailRequestPage> = () => {
 
               <Button
                 variant="contained"
-                onClick={() => router.push("/")}
+                onClick={() => navigate("/")}
                 sx={{ justifySelf: "center" }}
               >
                 {t("changeEmail.continue")}

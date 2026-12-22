@@ -1,10 +1,8 @@
-"use client";
-
 import { BasicNavbar, ContentContainer, PageRoot } from "@eduriam/ui-core";
 import { parseId } from "util/functions/api";
 
-import { useParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 
 import PageNavigation from "components/navigation/PageNavigation/PageNavigation";
 
@@ -15,24 +13,26 @@ import Certificate from "./components/Certificate/Certificate";
 export interface ICertificatePage {}
 
 const CertificatePage: React.FC<ICertificatePage> = () => {
-  const router = useRouter();
+  const navigate = useNavigate();
   const params = useParams();
   const certificateId = parseId(params?.certificateId);
 
-  const { certificate } = CertificatesService.useCertificate(certificateId ?? 0);
+  const { certificate } = CertificatesService.useCertificate(
+    certificateId ?? 0,
+  );
 
   useEffect(() => {
     if (certificateId === undefined) {
-      router.replace("/courses");
+      navigate("/courses", { replace: true });
     }
-  }, [certificateId, router]);
+  }, [certificateId, navigate]);
 
   const handleClose = () => {
     // Prefer going back in history when possible; fall back to courses list.
     if (window.history.length > 1) {
-      router.back();
+      navigate(-1);
     } else {
-      router.push("/courses");
+      navigate("/courses");
     }
   };
 

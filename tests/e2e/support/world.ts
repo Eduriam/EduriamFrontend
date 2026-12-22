@@ -7,7 +7,7 @@ import {
 import { Browser, BrowserContext, Page, chromium } from "playwright";
 
 // Set default timeout for all steps
-// Next.js dev server compilation + navigation can exceed 10s on cold start.
+// Vite dependency optimization + navigation can exceed 10s on cold start.
 setDefaultTimeout(30 * 1000);
 
 export interface CustomWorld extends World {
@@ -44,8 +44,7 @@ export class CustomWorld extends World implements CustomWorld {
   async closeBrowser(): Promise<void> {
     if (this.page) {
       try {
-        // Prevent noisy server-side "render aborted" logs by ending on a stable blank page
-        // before closing the browser context between scenarios.
+        // Finish on a stable blank page before closing the browser context.
         await this.page.goto("about:blank", {
           waitUntil: "load",
           timeout: 5000,

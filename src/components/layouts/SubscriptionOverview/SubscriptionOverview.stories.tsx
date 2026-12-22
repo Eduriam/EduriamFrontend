@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import SubscriptionOverview, {
   ISubscriptionOverview,
@@ -10,10 +10,10 @@ export default {
   component: SubscriptionOverview,
   // More on argTypes: https://storybook.js.org/docs/react/api/argtypes
   argTypes: {},
-} as ComponentMeta<typeof SubscriptionOverview>;
+} as Meta<typeof SubscriptionOverview>;
 
 // More on component templates: https://storybook.js.org/docs/react/writing-stories/introduction#using-args
-const Template: ComponentStory<typeof SubscriptionOverview> = (args) => (
+const Template: StoryFn<typeof SubscriptionOverview> = (args) => (
   <SubscriptionOverview {...args} />
 );
 

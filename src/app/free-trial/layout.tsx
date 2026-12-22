@@ -1,20 +1,16 @@
-"use client";
-
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import theme from "styles/theme";
+
+import { Outlet } from "react-router-dom";
 
 import ProtectedRoute from "components/layouts/authentication/ProtectedRoute/ProtectedRoute";
 
 import { PLAN_PRICING_OPTIONS, STRIPE_PUBLIC_KEY } from "../payment/config";
 
-export interface IFreeTrialLayout {
-  children: React.ReactNode;
-}
-
 const stripePromise = loadStripe(STRIPE_PUBLIC_KEY);
 
-const FreeTrialLayout: React.FC<IFreeTrialLayout> = ({ children }) => {
+const FreeTrialLayout: React.FC = () => {
   const options = {
     mode: "setup" as const,
     currency: PLAN_PRICING_OPTIONS.currency,
@@ -31,7 +27,7 @@ const FreeTrialLayout: React.FC<IFreeTrialLayout> = ({ children }) => {
   return (
     <ProtectedRoute>
       <Elements stripe={stripePromise} options={options}>
-        {children}
+        <Outlet />
       </Elements>
     </ProtectedRoute>
   );

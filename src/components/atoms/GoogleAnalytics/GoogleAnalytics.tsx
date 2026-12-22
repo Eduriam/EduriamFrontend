@@ -1,51 +1,45 @@
 import { useEffect } from "react";
-
-import { usePathname, useSearchParams } from "next/navigation";
-import Script from "next/script";
+import { useLocation } from "react-router-dom";
 
 import * as gtag from "./gtag";
 
 export interface IGoogleAnalytics {}
 
 const GoogleAnalytics: React.FC<IGoogleAnalytics> = () => {
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-
-  const handleRouteChange = (url: string) => {
-    gtag.pageview(url);
-  };
+  const { pathname, search } = useLocation();
 
   useEffect(() => {
-    if (pathname) {
-      const newPageViewPath = pathname + searchParams.toString();
-      handleRouteChange(newPageViewPath);
+    if (
+      !gtag.GA_TRACKING_ID ||
+      document.getElementById("google_analytics_tag")
+    ) {
+      return;
     }
-  }, [pathname, searchParams]);
 
-  return (
-    <>
-      {/* Global Site Tag (gtag.js) - Google Analytics */}
-      <Script
-        id="google_analytics_tag"
-        strategy="afterInteractive"
-        src={`https://www.googletagmanager.com/gtag/js?id=${gtag.GA_TRACKING_ID}`}
-      />
-      <Script
-        id="google_analytics_config"
-        dangerouslySetInnerHTML={{
-          __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
+    const dataLayer = window.dataLayer ?? [];
+    window.dataLayer = dataLayer;
+    window.gtag = function () {
+      // Google Tag Manager consumes the arguments object as a queued command.
+      // eslint-disable-next-line prefer-rest-params
+      dataLayer.push(arguments);
+    };
+    window.gtag("js", new Date());
+    window.gtag("config", gtag.GA_TRACKING_ID, { send_page_view: false });
 
-              gtag('config', '${gtag.GA_TRACKING_ID}', {
-                page_path: window.location.pathname,
-              });
-            `,
-        }}
-      />
-    </>
-  );
+    const script = document.createElement("script");
+    script.id = "google_analytics_tag";
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${gtag.GA_TRACKING_ID}`;
+    document.head.appendChild(script);
+  }, []);
+
+  useEffect(() => {
+    if (gtag.GA_TRACKING_ID && pathname) {
+      gtag.pageview(pathname + search);
+    }
+  }, [pathname, search]);
+
+  return null;
 };
 
 export default GoogleAnalytics;

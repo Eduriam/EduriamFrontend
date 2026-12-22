@@ -1,6 +1,6 @@
-import type { ComponentMeta, ComponentStory } from "@storybook/react";
-
+import type { Meta, StoryFn } from "@storybook/react";
 import { buildShopAvatar } from "app/shop/utils/avatar";
+
 import {
   AvatarEyeColor,
   AvatarEyes,
@@ -15,9 +15,9 @@ import AvatarCategoryGrid, {
 export default {
   title: "avatar/AvatarCategoryGrid",
   component: AvatarCategoryGrid,
-} as ComponentMeta<typeof AvatarCategoryGrid>;
+} as Meta<typeof AvatarCategoryGrid>;
 
-const Template: ComponentStory<typeof AvatarCategoryGrid> = (args) => (
+const Template: StoryFn<typeof AvatarCategoryGrid> = (args) => (
   <AvatarCategoryGrid {...args} />
 );
 

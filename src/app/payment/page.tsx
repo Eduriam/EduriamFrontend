@@ -1,5 +1,3 @@
-"use client";
-
 import {
   BasicNavbar,
   ContentContainer,
@@ -11,8 +9,7 @@ import { useTranslation } from "i18n/client";
 import { useSnackbar } from "notistack";
 
 import { useEffect } from "react";
-
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
@@ -23,8 +20,8 @@ import PaymentForm from "components/molecules/forms/PaymentForm/PaymentForm";
 import PageNavigation from "components/navigation/PageNavigation/PageNavigation";
 import { getPremiumBackgroundGradient } from "components/premium/premiumBackground";
 
-import { SubscriptionsService } from "infrastructure/services/users/SubscriptionsService";
 import useAuth from "infrastructure/services/AuthProvider";
+import { SubscriptionsService } from "infrastructure/services/users/SubscriptionsService";
 
 import { PAYMENT_SUCCESS_URL, PLAN_PRICING_OPTIONS } from "./config";
 
@@ -34,16 +31,16 @@ const PaymentPage: React.FC<IPaymentPage> = () => {
   const stripe = useStripe();
   const elements = useElements();
   const { user } = useAuth();
-  const router = useRouter();
+  const navigate = useNavigate();
   const { t } = useTranslation("common");
   const { enqueueSnackbar } = useSnackbar();
   const theme = useTheme();
 
   useEffect(() => {
-    if (router && user?.activeSubscription) {
-      router.push("/manage-subscription");
+    if (navigate && user?.activeSubscription) {
+      navigate("/manage-subscription");
     }
-  }, [user, router]);
+  }, [user, navigate]);
 
   function handleError(message?: string) {
     console.error(message);
@@ -54,11 +51,11 @@ const PaymentPage: React.FC<IPaymentPage> = () => {
 
   const handleClose = () => {
     if (window.history.length > 1) {
-      router.back();
+      navigate(-1);
       return;
     }
 
-    router.push("/premium");
+    navigate("/premium");
   };
 
   // Documentation source: https://stripe.com/docs/payments/accept-a-payment-deferred?platform=web&type=subscription
@@ -101,7 +98,7 @@ const PaymentPage: React.FC<IPaymentPage> = () => {
     } catch (err) {
       // Mock doesn't support Strapi subscription management
       if (err === "MOCK_NOT_SUPPORTED") {
-        router.push("/subscribed");
+        navigate("/subscribed");
       }
     }
   }

@@ -1,15 +1,10 @@
-"use client";
-
 import type { Id } from "domain/models/types/core";
 import { useTranslation } from "i18n/client";
 
-import { useCallback, useEffect, useState } from "react";
-
-import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
+import { lazy, useCallback, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import AdvertisementDialog from "components/advertisement/AdvertisementDialog/AdvertisementDialog";
-import type { IStudySessionContainer } from "components/organisms/StudySessionContainer/StudySessionContainer";
 
 import {
   ApplicationProblemDetailsCode,
@@ -25,18 +20,15 @@ export interface IReviewCourseStudySession {
   courseId: Id;
 }
 
-const StudySessionContainer = dynamic<IStudySessionContainer>(
+const StudySessionContainer = lazy(
   () =>
     import("components/organisms/StudySessionContainer/StudySessionContainer"),
-  {
-    ssr: false,
-  },
 );
 
 const ReviewCourseStudySession: React.FC<IReviewCourseStudySession> = ({
   courseId,
 }) => {
-  const router = useRouter();
+  const navigate = useNavigate();
   const { t: tError } = useTranslation("error-codes");
   const { user } = useAuth();
   const { setError } = useErrorHandler();
@@ -77,7 +69,7 @@ const ReviewCourseStudySession: React.FC<IReviewCourseStudySession> = ({
         } else {
           setError();
         }
-        router.replace("/", { scroll: false });
+        navigate("/", { replace: true, preventScrollReset: true });
       } finally {
         if (!isCancelled) {
           setIsLoading(false);
@@ -90,23 +82,23 @@ const ReviewCourseStudySession: React.FC<IReviewCourseStudySession> = ({
     return () => {
       isCancelled = true;
     };
-  }, [courseId, router, setError, tError]);
+  }, [courseId, navigate, setError, tError]);
 
-  const navigate = useCallback(() => {
-    router.back();
-  }, [router]);
+  const exitSession = useCallback(() => {
+    navigate(-1);
+  }, [navigate]);
 
   const runWithAdvertisement = useCallback(
     (target: "back") => {
       if (user?.role === UserRole.PremiumUser) {
-        navigate();
+        exitSession();
         return;
       }
 
       setPendingNavigationTarget(target);
       setIsAdvertisementOpen(true);
     },
-    [navigate, user?.role],
+    [exitSession, user?.role],
   );
 
   const handleAdvertisementContinue = useCallback(() => {
@@ -116,8 +108,8 @@ const ReviewCourseStudySession: React.FC<IReviewCourseStudySession> = ({
 
     setIsAdvertisementOpen(false);
     setPendingNavigationTarget(null);
-    navigate();
-  }, [navigate, pendingNavigationTarget]);
+    exitSession();
+  }, [exitSession, pendingNavigationTarget]);
 
   if (isLoading || !studySession) {
     return null;

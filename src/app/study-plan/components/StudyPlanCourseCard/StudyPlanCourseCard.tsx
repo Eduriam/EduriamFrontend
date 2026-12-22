@@ -1,5 +1,3 @@
-"use client";
-
 import { Card, IconButton } from "@eduriam/ui-core";
 
 import { Stack } from "@mui/material";

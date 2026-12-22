@@ -1,7 +1,5 @@
-"use client";
-
-import type { Id } from "domain/models/types/core";
 import { ProgressBar } from "@eduriam/ui-core";
+import type { Id } from "domain/models/types/core";
 import { useTranslation } from "i18n/client";
 import useTransitionNavigationHandler from "util/hooks/useTransitionNavigationHandler";
 
@@ -9,6 +7,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 
 import CourseLogo from "components/courses/CourseLogo/CourseLogo";
+
 import { ProductType } from "infrastructure/api/generated/models/productType";
 
 export interface ICourseListItem {

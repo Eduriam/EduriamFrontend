@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import { LeagueType, NoticeType } from "infrastructure/api/generated/models";
 
@@ -9,9 +9,9 @@ import LeagueDemotedNotice, {
 export default {
   title: "notices/LeagueDemotedNotice",
   component: LeagueDemotedNotice,
-} as ComponentMeta<typeof LeagueDemotedNotice>;
+} as Meta<typeof LeagueDemotedNotice>;
 
-const Template: ComponentStory<typeof LeagueDemotedNotice> = (args) => (
+const Template: StoryFn<typeof LeagueDemotedNotice> = (args) => (
   <LeagueDemotedNotice {...args} />
 );
 
@@ -24,4 +24,3 @@ Base.args = {
     league: LeagueType.Silver,
   },
 } as LeagueDemotedNoticeProps;
-

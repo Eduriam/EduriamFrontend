@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import GoogleAdsense, { IGoogleAdsense } from "./GoogleAdsense";
 import { mockGoogleAdsenseProps } from "./GoogleAdsense.mocks";
@@ -8,10 +8,10 @@ export default {
   component: GoogleAdsense,
   // More on argTypes: https://storybook.js.org/docs/react/api/argtypes
   argTypes: {},
-} as ComponentMeta<typeof GoogleAdsense>;
+} as Meta<typeof GoogleAdsense>;
 
 // More on component templates: https://storybook.js.org/docs/react/writing-stories/introduction#using-args
-const Template: ComponentStory<typeof GoogleAdsense> = (args) => (
+const Template: StoryFn<typeof GoogleAdsense> = (args) => (
   <GoogleAdsense {...args} />
 );
 

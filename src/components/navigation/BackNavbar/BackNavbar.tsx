@@ -1,8 +1,7 @@
-"use client";
-
 import { BasicNavbar } from "@eduriam/ui-core";
-import { useRouter } from "next/navigation";
 import useTransitionNavigationHandler from "util/hooks/useTransitionNavigationHandler";
+
+import { useNavigate } from "react-router-dom";
 
 type BasicNavbarProps = React.ComponentProps<typeof BasicNavbar>;
 
@@ -20,12 +19,12 @@ const BackNavbar: React.FC<IBackNavbarProps> = ({
   leftButtonDataTest,
   ...basicNavbarProps
 }) => {
-  const router = useRouter();
+  const navigate = useNavigate();
   const navigateWithTransition = useTransitionNavigationHandler();
 
   const handleBackClick = () => {
     if (!route || useRouterBack) {
-      router.back();
+      navigate(-1);
       return;
     }
 
@@ -34,7 +33,7 @@ const BackNavbar: React.FC<IBackNavbarProps> = ({
       return;
     }
 
-    router.push(route);
+    navigate(route);
   };
 
   return (

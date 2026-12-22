@@ -4,8 +4,7 @@ import { useTranslation } from "i18n/client";
 import useTransitionNavigationHandler from "util/hooks/useTransitionNavigationHandler";
 
 import { Controller, useForm } from "react-hook-form";
-
-import { useSearchParams } from "next/navigation";
+import { useSearchParams } from "react-router-dom";
 
 import Checkbox from "@mui/material/Checkbox";
 import FormControlLabel from "@mui/material/FormControlLabel";
@@ -44,7 +43,7 @@ const SignupForm: React.FC<ISignupForm> = () => {
   const { signUp, loading, errors: authErrors, startGoogleAuth } = useAuth();
   const { t } = useTranslation("form");
   const navigateWithTransition = useTransitionNavigationHandler();
-  const searchParams = useSearchParams();
+  const [searchParams] = useSearchParams();
   const googleError = searchParams?.get(GOOGLE_AUTH_ERROR_QUERY_PARAM);
   const showGoogleAccountExists =
     googleError === GOOGLE_AUTH_ERRORS.accountExists;
@@ -72,15 +71,20 @@ const SignupForm: React.FC<ISignupForm> = () => {
     errors.email?.type === "required"
       ? t("error.field-is-required")
       : errors.email?.type === "pattern" ||
-          authErrors?.includes(ApplicationProblemDetailsCode.INVALID_EMAIL_ADDRESS)
+          authErrors?.includes(
+            ApplicationProblemDetailsCode.INVALID_EMAIL_ADDRESS,
+          )
         ? t("error.invalid-email-address")
-        : authErrors?.includes(ApplicationProblemDetailsCode.EMAIL_ADDRESS_TAKEN) &&
-          t("error.email-taken");
+        : authErrors?.includes(
+            ApplicationProblemDetailsCode.EMAIL_ADDRESS_TAKEN,
+          ) && t("error.email-taken");
   const passwordHelperText =
     errors.password?.type === "required"
       ? t("error.field-is-required")
       : (errors.password?.type === "minLength" ||
-          authErrors?.includes(ApplicationProblemDetailsCode.PASSWORD_TOO_SHORT)) &&
+          authErrors?.includes(
+            ApplicationProblemDetailsCode.PASSWORD_TOO_SHORT,
+          )) &&
         t("error.password-too-short");
 
   return (
@@ -112,8 +116,12 @@ const SignupForm: React.FC<ISignupForm> = () => {
                   placeholder={t("auth.name")}
                   error={
                     errors.username !== undefined ||
-                    authErrors?.includes(ApplicationProblemDetailsCode.USERNAME_TAKEN) ||
-                    authErrors?.includes(ApplicationProblemDetailsCode.INVALID_USERNAME)
+                    authErrors?.includes(
+                      ApplicationProblemDetailsCode.USERNAME_TAKEN,
+                    ) ||
+                    authErrors?.includes(
+                      ApplicationProblemDetailsCode.INVALID_USERNAME,
+                    )
                   }
                   helperText={usernameHelperText || undefined}
                   fullWidth
@@ -138,8 +146,12 @@ const SignupForm: React.FC<ISignupForm> = () => {
                   placeholder={t("auth.email")}
                   error={
                     errors.email !== undefined ||
-                    authErrors?.includes(ApplicationProblemDetailsCode.EMAIL_ADDRESS_TAKEN) ||
-                    authErrors?.includes(ApplicationProblemDetailsCode.INVALID_EMAIL_ADDRESS)
+                    authErrors?.includes(
+                      ApplicationProblemDetailsCode.EMAIL_ADDRESS_TAKEN,
+                    ) ||
+                    authErrors?.includes(
+                      ApplicationProblemDetailsCode.INVALID_EMAIL_ADDRESS,
+                    )
                   }
                   helperText={emailHelperText || undefined}
                   fullWidth
@@ -163,7 +175,9 @@ const SignupForm: React.FC<ISignupForm> = () => {
                   placeholder={t("auth.password")}
                   error={
                     errors.password !== undefined ||
-                    authErrors?.includes(ApplicationProblemDetailsCode.PASSWORD_TOO_SHORT)
+                    authErrors?.includes(
+                      ApplicationProblemDetailsCode.PASSWORD_TOO_SHORT,
+                    )
                   }
                   helperText={passwordHelperText || undefined}
                   fullWidth

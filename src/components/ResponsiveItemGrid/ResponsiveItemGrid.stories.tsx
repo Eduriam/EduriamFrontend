@@ -1,4 +1,4 @@
-import type { ComponentMeta, ComponentStory } from "@storybook/react";
+import type { Meta, StoryFn } from "@storybook/react";
 
 import Box from "@mui/material/Box";
 
@@ -9,9 +9,9 @@ import ResponsiveItemGrid, {
 export default {
   title: "components/ResponsiveItemGrid",
   component: ResponsiveItemGrid,
-} as ComponentMeta<typeof ResponsiveItemGrid>;
+} as Meta<typeof ResponsiveItemGrid>;
 
-const Template: ComponentStory<typeof ResponsiveItemGrid> = (args) => (
+const Template: StoryFn<typeof ResponsiveItemGrid> = (args) => (
   <ResponsiveItemGrid {...args} />
 );
 

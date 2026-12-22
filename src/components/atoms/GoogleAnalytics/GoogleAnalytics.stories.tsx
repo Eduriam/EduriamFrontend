@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import GoogleAnalytics, { IGoogleAnalytics } from "./GoogleAnalytics";
 import { mockGoogleAnalyticsProps } from "./GoogleAnalytics.mocks";
@@ -8,10 +8,10 @@ export default {
   component: GoogleAnalytics,
   // More on argTypes: https://storybook.js.org/docs/react/api/argtypes
   argTypes: {},
-} as ComponentMeta<typeof GoogleAnalytics>;
+} as Meta<typeof GoogleAnalytics>;
 
 // More on component templates: https://storybook.js.org/docs/react/writing-stories/introduction#using-args
-const Template: ComponentStory<typeof GoogleAnalytics> = (args) => (
+const Template: StoryFn<typeof GoogleAnalytics> = (args) => (
   <GoogleAnalytics {...args} />
 );
 

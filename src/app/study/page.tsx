@@ -1,24 +1,21 @@
-"use client";
-
 import { PageRoot } from "@eduriam/ui-core";
 import { PREMIUM_MESSAGES, getPremiumRoute } from "app/premium/premiumMessages";
 import { Id } from "domain/models/types/core";
 import { parseId } from "util/functions/api";
 
 import { useEffect, useRef, useState } from "react";
-
-import { useRouter, useSearchParams } from "next/navigation";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import { UserRole } from "infrastructure/api/generated/models";
-import { StudyProductService } from "infrastructure/services/courses/StudyProductService";
 import useAuth from "infrastructure/services/AuthProvider";
+import { StudyProductService } from "infrastructure/services/courses/StudyProductService";
 
 import LearnLessonStudySession from "./components/LearnLessonStudySession";
 
 export interface IStudyPage {}
 const StudyPage: React.FC<IStudyPage> = () => {
-  const searchParams = useSearchParams();
-  const router = useRouter();
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const lessonIdRaw = searchParams.get("lessonId");
   const courseIdRaw = searchParams.get("courseId");
   const lessonIdParam = parseId(lessonIdRaw);
@@ -34,24 +31,26 @@ const StudyPage: React.FC<IStudyPage> = () => {
 
   useEffect(() => {
     if (shouldRedirectToHomeOnInitialLoad.current) {
-      router.replace("/", { scroll: false });
+      navigate("/", { replace: true, preventScrollReset: true });
     }
-  }, [router]);
+  }, [navigate]);
 
   const hasNoEnergy = (user?.energy ?? 0) <= 0;
   const isPremiumUser = user?.role === UserRole.PremiumUser;
   const hasStudySessionRequest =
     lessonIdParam !== undefined || courseIdParam !== undefined;
-  const shouldRedirectToPremiumBecauseNoEnergy =
-    Boolean(user && hasStudySessionRequest && !isPremiumUser && hasNoEnergy);
+  const shouldRedirectToPremiumBecauseNoEnergy = Boolean(
+    user && hasStudySessionRequest && !isPremiumUser && hasNoEnergy,
+  );
 
   useEffect(() => {
     if (shouldRedirectToPremiumBecauseNoEnergy) {
-      router.replace(getPremiumRoute(PREMIUM_MESSAGES.noEnergyLeft), {
-        scroll: false,
+      navigate(getPremiumRoute(PREMIUM_MESSAGES.noEnergyLeft), {
+        replace: true,
+        preventScrollReset: true,
       });
     }
-  }, [router, shouldRedirectToPremiumBecauseNoEnergy]);
+  }, [navigate, shouldRedirectToPremiumBecauseNoEnergy]);
 
   useEffect(() => {
     let isCancelled = false;
@@ -61,21 +60,19 @@ const StudyPage: React.FC<IStudyPage> = () => {
     }
 
     if (lessonIdRaw && lessonIdParam === undefined) {
-      router.replace("/", { scroll: false });
+      navigate("/", { replace: true, preventScrollReset: true });
       return;
     }
 
     if (courseIdRaw && courseIdParam === undefined) {
-      router.replace("/", { scroll: false });
+      navigate("/", { replace: true, preventScrollReset: true });
       return;
     }
 
     if (lessonIdParam !== undefined) {
       setLessonId(lessonIdParam);
       setIsResolvingCourseLesson(false);
-      router.replace("/study", {
-        scroll: false,
-      });
+      navigate("/study", { replace: true, preventScrollReset: true });
       return;
     }
 
@@ -94,10 +91,10 @@ const StudyPage: React.FC<IStudyPage> = () => {
           setLessonId(resolvedLessonId);
           setIsResolvingCourseLesson(false);
           if (resolvedLessonId === undefined) {
-            router.replace("/", { scroll: false });
+            navigate("/", { replace: true, preventScrollReset: true });
             return;
           }
-          router.replace("/study", { scroll: false });
+          navigate("/study", { replace: true, preventScrollReset: true });
         }
       } catch {
         if (!isCancelled) {
@@ -117,7 +114,7 @@ const StudyPage: React.FC<IStudyPage> = () => {
     courseIdRaw,
     lessonIdParam,
     lessonIdRaw,
-    router,
+    navigate,
     shouldRedirectToPremiumBecauseNoEnergy,
   ]);
 

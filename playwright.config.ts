@@ -1,5 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const frontendPort =
+  process.env.TEST_FRONTEND_PORT || process.env.PORT || "3000";
+const frontendUrl = `http://localhost:${frontendPort}`;
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -11,7 +15,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: "html",
   use: {
-    baseURL: "http://localhost:3000",
+    baseURL: frontendUrl,
     trace: "on-first-retry",
   },
 
@@ -24,7 +28,8 @@ export default defineConfig({
 
   webServer: {
     command: "yarn dev",
-    url: "http://localhost:3000",
+    url: frontendUrl,
+    env: { PORT: frontendPort },
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,
   },

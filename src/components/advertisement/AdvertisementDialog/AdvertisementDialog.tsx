@@ -1,5 +1,3 @@
-"use client";
-
 import {
   ContentContainer,
   FullscreenDialog,
@@ -53,13 +51,13 @@ const AdvertisementDialog: React.FC<AdvertisementDialogProps> = ({
   const [isMinimumViewElapsed, setIsMinimumViewElapsed] = useState(false);
   const [isAdReady, setIsAdReady] = useState(false);
 
-  const adClient = process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_ID;
+  const adClient = import.meta.env.VITE_GOOGLE_ADSENSE_ID;
   const adSlot =
-    process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_SLOT ||
-    process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_SLOT_DESKTOP ||
-    process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_SLOT_MOBILE;
+    import.meta.env.VITE_GOOGLE_ADSENSE_SLOT ||
+    import.meta.env.VITE_GOOGLE_ADSENSE_SLOT_DESKTOP ||
+    import.meta.env.VITE_GOOGLE_ADSENSE_SLOT_MOBILE;
   const isAdTestEnabled = parseAdTestEnabled(
-    process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_ADTEST,
+    import.meta.env.VITE_GOOGLE_ADSENSE_ADTEST,
   );
 
   const canContinue = isMinimumViewElapsed && isAdReady;

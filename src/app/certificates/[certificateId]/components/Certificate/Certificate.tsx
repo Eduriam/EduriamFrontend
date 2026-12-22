@@ -1,5 +1,3 @@
-"use client";
-
 import { Divider, Header, Illustration } from "@eduriam/ui-core";
 import { useTranslation } from "i18n/client";
 

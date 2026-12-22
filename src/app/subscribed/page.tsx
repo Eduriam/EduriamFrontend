@@ -1,5 +1,3 @@
-"use client";
-
 import {
   BasicNavbar,
   ContentContainer,
@@ -8,8 +6,6 @@ import {
 } from "@eduriam/ui-core";
 import { useTranslation } from "i18n/client";
 import useTransitionNavigationHandler from "util/hooks/useTransitionNavigationHandler";
-
-import Image from "next/image";
 
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
@@ -54,13 +50,13 @@ const SubscribedPage: React.FC<ISubscribedPage> = () => {
             </Typography>
 
             <Box sx={{ width: { xs: 271, sm: 300 }, maxWidth: "100%" }}>
-              <Image
+              <img
                 src="/images/subscription/subscribed.svg"
                 alt={t("subscribed.thankYou")}
                 width={271}
                 height={206}
                 style={{ width: "100%", height: "auto" }}
-                priority
+                fetchPriority="high"
               />
             </Box>
 

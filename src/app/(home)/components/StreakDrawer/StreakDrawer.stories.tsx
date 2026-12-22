@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import StreakDrawer, { type IStreakDrawerProps } from "./StreakDrawer";
 
@@ -6,9 +6,9 @@ export default {
   title: "pages/(home)/StreakDrawer",
   component: StreakDrawer,
   argTypes: {},
-} as ComponentMeta<typeof StreakDrawer>;
+} as Meta<typeof StreakDrawer>;
 
-const Template: ComponentStory<typeof StreakDrawer> = (args) => (
+const Template: StoryFn<typeof StreakDrawer> = (args) => (
   <StreakDrawer {...args} />
 );
 

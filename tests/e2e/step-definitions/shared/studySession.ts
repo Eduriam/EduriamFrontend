@@ -31,7 +31,10 @@ function ensurePage(world: CustomWorld) {
   return world.page;
 }
 
-function getExercise(page: ReturnType<typeof ensurePage>, exerciseTestId: string) {
+function getExercise(
+  page: ReturnType<typeof ensurePage>,
+  exerciseTestId: string,
+) {
   return page.locator(`[data-test="${exerciseTestId}"]`).first();
 }
 
@@ -155,13 +158,20 @@ async function answerExerciseIncorrectly(
 
 When(
   "I wait for the explanation to finish",
+  { timeout: 60000 },
   async function (this: CustomWorld) {
     const page = ensurePage(this);
-
-    await page
+    const explanation = page
       .locator('[data-test="explanation-block-section"]')
+      .first();
+    const exercise = page
+      .locator('[data-test="multiple-choice-exercise"]')
+      .first();
+    await explanation
+      .or(exercise)
       .first()
-      .waitFor({ state: "hidden", timeout: 45000 });
+      .waitFor({ state: "visible", timeout: 15000 });
+    await explanation.waitFor({ state: "hidden", timeout: 45000 });
   },
 );
 

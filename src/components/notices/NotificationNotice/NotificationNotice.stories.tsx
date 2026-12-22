@@ -1,13 +1,13 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import NotificationNotice from "./NotificationNotice";
 
 export default {
   title: "notices/NotificationNotice",
   component: NotificationNotice,
-} as ComponentMeta<typeof NotificationNotice>;
+} as Meta<typeof NotificationNotice>;
 
-const Template: ComponentStory<typeof NotificationNotice> = (args) => (
+const Template: StoryFn<typeof NotificationNotice> = (args) => (
   <NotificationNotice {...args} />
 );
 

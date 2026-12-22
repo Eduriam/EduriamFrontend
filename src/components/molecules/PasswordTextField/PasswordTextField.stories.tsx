@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import PasswordTextField, { IPasswordTextField } from "./PasswordTextField";
 
@@ -6,9 +6,9 @@ export default {
   title: "molecules/PasswordTextField",
   component: PasswordTextField,
   argTypes: {},
-} as ComponentMeta<typeof PasswordTextField>;
+} as Meta<typeof PasswordTextField>;
 
-const Template: ComponentStory<typeof PasswordTextField> = (args) => (
+const Template: StoryFn<typeof PasswordTextField> = (args) => (
   <PasswordTextField {...args} />
 );
 

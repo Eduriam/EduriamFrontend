@@ -7,12 +7,6 @@ import { promisify } from "util";
 const sleep = promisify(setTimeout);
 const execAsync = promisify(exec);
 
-const stripKnownNextAbortStack = (output: string): string =>
-  output.replace(
-    /[^\r\n]*Internal error: Error: The render was aborted by the server without a reason\.\r?\n(?:\s+at .*\r?\n)+/g,
-    "",
-  );
-
 interface ServerProcess {
   process: ChildProcess;
   name: string;
@@ -89,7 +83,7 @@ async function waitForServer(url: string, timeout = 60000): Promise<boolean> {
       const frontendPort = process.env.TEST_FRONTEND_PORT || "3000";
       if (url.includes(`localhost:${frontendPort}`)) {
         // Try to verify the server is actually ready by checking if it can serve the homepage
-        // Wait to ensure Next.js has finished compiling
+        // Wait for the Vite development server to initialize
         await sleep(2000);
         try {
           await new Promise<void>((resolve, reject) => {
@@ -238,7 +232,7 @@ async function startMockoon(): Promise<ServerProcess | null> {
 }
 
 /**
- * Start frontend server (Next.js)
+ * Start frontend server (Vite)
  */
 async function startFrontend(): Promise<ServerProcess | null> {
   // Find an available port starting from 3000
@@ -248,24 +242,28 @@ async function startFrontend(): Promise<ServerProcess | null> {
   // Check if server is already running on this port
   const alreadyRunning = await isServerRunning(url, 5);
   if (alreadyRunning) {
-    console.log(`✓ Frontend (Next.js) is already running on port ${port}`);
+    console.log(`✓ Frontend (Vite) is already running on port ${port}`);
     // Store port in environment variable for tests to use
     process.env.TEST_FRONTEND_PORT = port.toString();
     return null;
   }
 
-  console.log(`Starting frontend (Next.js dev server) on port ${port}...`);
+  console.log(`Starting frontend (Vite dev server) on port ${port}...`);
 
   // Get root directory - use __dirname to get the script's directory
   const scriptDir = __dirname;
   const rootDir = path.resolve(scriptDir, "../..");
 
-  // Start frontend with the selected port
-  // Use shell: false on Unix, but on Windows we need shell for yarn to be found
-  const frontendProcess = spawn("yarn", ["dev"], {
+  // Start Vite directly so the test runner owns the server process.
+  const viteCli = path.join(
+    path.dirname(require.resolve("vite/package.json")),
+    "bin",
+    "vite.js",
+  );
+  const frontendProcess = spawn(process.execPath, [viteCli], {
     cwd: rootDir,
     stdio: ["ignore", "pipe", "pipe"],
-    shell: process.platform === "win32",
+    shell: false,
     detached: false,
     windowsHide: true,
     env: {
@@ -283,7 +281,7 @@ async function startFrontend(): Promise<ServerProcess | null> {
 
   if (frontendProcess.stdout) {
     frontendProcess.stdout.on("data", (data) => {
-      const output = stripKnownNextAbortStack(data.toString());
+      const output = data.toString();
       frontendOutput += output;
       // Log all output for debugging
       process.stdout.write(output);
@@ -292,7 +290,7 @@ async function startFrontend(): Promise<ServerProcess | null> {
 
   if (frontendProcess.stderr) {
     frontendProcess.stderr.on("data", (data) => {
-      const output = stripKnownNextAbortStack(data.toString());
+      const output = data.toString();
       frontendError += output;
       frontendOutput += output;
       // Log all errors
@@ -314,7 +312,8 @@ async function startFrontend(): Promise<ServerProcess | null> {
       const output = data.toString();
       if (
         output.includes("EADDRINUSE") ||
-        output.includes("address already in use")
+        output.includes("address already in use") ||
+        output.includes("is already in use")
       ) {
         portInUse = true;
         console.log(
@@ -324,7 +323,7 @@ async function startFrontend(): Promise<ServerProcess | null> {
         isServerRunning(url).then((running) => {
           if (running) {
             console.log(
-              `✓ Frontend (Next.js) is already running on port ${currentPort}`,
+              `✓ Frontend (Vite) is already running on port ${currentPort}`,
             );
             frontendProcess.kill();
           }
@@ -355,7 +354,7 @@ async function startFrontend(): Promise<ServerProcess | null> {
     const running = await isServerRunning(url, 5);
     if (running) {
       console.log(
-        `✓ Frontend (Next.js) is already running on port ${currentPort}`,
+        `✓ Frontend (Vite) is already running on port ${currentPort}`,
       );
       return null;
     }
@@ -369,7 +368,7 @@ async function startFrontend(): Promise<ServerProcess | null> {
       const runningAgain = await isServerRunning(url, 5);
       if (runningAgain) {
         console.log(
-          `✓ Frontend (Next.js) is already running on port ${currentPort}`,
+          `✓ Frontend (Vite) is already running on port ${currentPort}`,
         );
         return null;
       }
@@ -395,7 +394,7 @@ async function startFrontend(): Promise<ServerProcess | null> {
     if (running) {
       frontendProcess.kill();
       console.log(
-        `✓ Frontend (Next.js) is already running on port ${currentPort}`,
+        `✓ Frontend (Vite) is already running on port ${currentPort}`,
       );
       return null; // Server is already running
     }
@@ -411,7 +410,7 @@ async function startFrontend(): Promise<ServerProcess | null> {
         const running = await isServerRunning(url);
         if (running) {
           console.log(
-            `✓ Frontend (Next.js) is already running on port ${currentPort}`,
+            `✓ Frontend (Vite) is already running on port ${currentPort}`,
           );
           return null;
         }
@@ -514,7 +513,7 @@ export async function startServers(): Promise<void> {
  * Stop all servers
  */
 export async function stopServers(): Promise<void> {
-  if (servers.length === 0) {
+  if (servers.length === 0 && process.env.MOCKOON_STARTED !== "true") {
     return;
   }
 
@@ -546,49 +545,13 @@ export async function stopServers(): Promise<void> {
       if (server.process && !server.process.killed && server.process.pid) {
         console.log(`Stopping ${server.name}...`);
 
-        // Kill the process and all its children
         const pid = server.process.pid;
-        if (process.platform === "win32") {
-          // On Windows, use taskkill to kill the process tree and await completion
-          try {
-            await execAsync(`taskkill /pid ${pid} /f /t`);
-          } catch {
-            // Fallback to direct kill (may not kill children)
-            try {
-              server.process.kill("SIGTERM");
-            } catch {
-              // ignore
-            }
-          }
-        } else {
-          try {
-            // On Unix, kill the process group
-            process.kill(-pid, "SIGTERM");
-          } catch {
-            // If killing process group fails, try killing the process directly
-            server.process.kill("SIGTERM");
-          }
-        }
-
-        // Ensure the process is actually gone (and force-kill if needed)
+        server.process.kill("SIGTERM");
         try {
-          await waitForPidExit(pid, 15000);
+          await waitForPidExit(pid, 5000);
         } catch {
-          try {
-            if (process.platform === "win32") {
-              await execAsync(`taskkill /pid ${pid} /f /t`);
-            } else {
-              server.process.kill("SIGKILL");
-            }
-          } catch {
-            // ignore
-          }
-
-          try {
-            await waitForPidExit(pid, 5000);
-          } catch {
-            // ignore
-          }
+          server.process.kill("SIGKILL");
+          await waitForPidExit(pid, 5000);
         }
       }
     } catch (error) {
@@ -597,7 +560,7 @@ export async function stopServers(): Promise<void> {
   }
 
   // Stop Mockoon docker container if it was started by the script
-  if (servers.length > 0 || process.env.MOCKOON_STARTED === "true") {
+  if (process.env.MOCKOON_STARTED === "true") {
     const scriptDir = __dirname;
     const rootDir = path.resolve(scriptDir, "../..");
 

@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from "@storybook/react";
+import { Meta, StoryFn } from "@storybook/react";
 
 import SectionCard, { type ISectionCard } from "./SectionCard";
 import { mockSectionCardProps } from "./SectionCard.mocks";
@@ -13,9 +13,9 @@ export default {
     },
     onToggle: { action: "toggled" },
   },
-} as ComponentMeta<typeof SectionCard>;
+} as Meta<typeof SectionCard>;
 
-const Template: ComponentStory<typeof SectionCard> = (args) => (
+const Template: StoryFn<typeof SectionCard> = (args) => (
   <SectionCard {...args} />
 );
 

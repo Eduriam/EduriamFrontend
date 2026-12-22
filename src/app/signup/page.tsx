@@ -1,5 +1,3 @@
-"use client";
-
 import { ContentContainer, PageRoot } from "@eduriam/ui-core";
 
 import SignupForm from "components/molecules/SignupForm/SignupForm";
