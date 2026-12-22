@@ -24,6 +24,7 @@ jobs:
       - run: yarn lint
       - run: yarn build
       - run: yarn playwright install --with-deps chromium
+      - run: touch .env
       - run: yarn test:e2e
       - uses: actions/upload-artifact@v4
         if: always()
