@@ -23,7 +23,15 @@ jobs:
       - run: yarn install --immutable
       - run: yarn lint
       - run: yarn build
-      - run: yarn playwright install --with-deps chromium
+      - name: Install headless Chromium
+        timeout-minutes: 5
+        run: yarn playwright install --only-shell chromium
+      - name: Verify browser runtime dependencies
+        run: |
+          node -e "require('playwright').chromium.launch().then(browser => browser.close())" || {
+            yarn playwright install-deps chromium
+            node -e "require('playwright').chromium.launch().then(browser => browser.close())"
+          }
       - run: touch .env
       - run: yarn test:e2e
       - uses: actions/upload-artifact@v4
