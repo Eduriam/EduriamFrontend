@@ -98,7 +98,7 @@
     "typescript": "^5.6.0",
     "vite": "^6.4.0",
     "vite-tsconfig-paths": "^5.1.4",
-    "wrangler": "4.54.0"
+    "wrangler": "4.176.2"
   },
   "resolutions": {
     "remotion": "4.0.434",

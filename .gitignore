@@ -49,3 +49,5 @@ storybook-static/
 
 # environment variables
 .env
+# Cloudflare local development state
+.wrangler/

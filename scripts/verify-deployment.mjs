@@ -36,7 +36,7 @@ for (let attempt = 0; attempt < 30; attempt++) {
     if (!response.ok) throw new Error(`Version HTTP ${response.status}`);
     const version = await response.json();
     if (version.environment !== environment || version.sha !== sha || (process.env.RELEASE_VERSION && version.release !== process.env.RELEASE_VERSION)) throw new Error("Unexpected deployed version");
-    for (const route of ["/", "/login-callback", "/registration-confirmation", "/change-password", "/subscribed", "/manifest.webmanifest", "/sw.js"]) {
+    for (const route of ["/", "/login-callback", "/registration-confirmation", "/change-password", "/subscribed", "/manifest.webmanifest", "/sw.js", "/locales/cs/common.json"]) {
       await checkRoute(route);
     }
     console.log("Verified", version);
