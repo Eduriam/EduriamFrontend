@@ -65,13 +65,12 @@ async function runTests() {
       );
     }
 
-    // Use `yarn exec cucumber-js` so the binary and step-definitions share the same
+    // Invoke the resolved Cucumber CLI directly so the binary and step-definitions share the same
     // resolved @cucumber/cucumber installation.
     const testProcess = spawn(
-      "yarn",
+      process.execPath,
       [
-        "exec",
-        "cucumber-js",
+        cucumberBin,
         "--require-module",
         "ts-node/register",
         "--require",
@@ -91,7 +90,7 @@ async function runTests() {
       {
         cwd: rootDir,
         stdio: "inherit",
-        shell: true,
+        shell: false,
         env: {
           ...process.env,
           TS_NODE_PROJECT: "tests/tsconfig.json",
@@ -101,7 +100,7 @@ async function runTests() {
 
     exitCode = await new Promise<number>((resolve) => {
       testProcess.on("close", (code) => {
-        resolve(code || 0);
+        resolve(code ?? 1);
       });
 
       testProcess.on("error", (error) => {
